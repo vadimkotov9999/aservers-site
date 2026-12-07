@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)production.html -->
+<html lang="ru" style="scroll-behavior: smooth;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script crossorigin="anonymous" src="./Контрактное Производство_files/tag_phono.js" type="text/javascript" charset="utf-8" async=""></script><style>@charset "UTF-8";[ng\:cloak],[ng-cloak],[data-ng-cloak],[x-ng-cloak],.ng-cloak,.x-ng-cloak,.ng-hide:not(.ng-hide-animate){display:none !important;}ng\:form{display:block;}.ng-animate-shim{visibility:hidden;}.ng-anchor{position:absolute;}</style>
+	<script async="" src="./Контрактное Производство_files/tag.js"></script><script type="text/javascript">
+				(function(d) {
+			var ciCollectedCookies = [];
+			var cookieDesc =
+				Object.getOwnPropertyDescriptor(Document.prototype, 'cookie') ||
+				Object.getOwnPropertyDescriptor(HTMLDocument.prototype, 'cookie');
+
+			var storage = null;
+			function checkStorage() {
+				if (storage === null) {
+					var whitelist = ['__cookie_law__', 'PHPSESSID'];
+					var cookies = JSON.parse(localStorage.getItem('allowedCookies') || '[]');
+					cookies = cookies.map(cookie => {
+						if (cookie.indexOf('*') >= 0) {
+							return new RegExp(cookie.replace('*', '.+'));
+						}
+						return cookie;
+					});
+					storage = [].concat.apply(whitelist, cookies);
+				}
+				return storage;
+			}
+			d.cookieIsAllowed = function (c) {
+				var cookie_law = document.cookie.match(/(?:^|;\ *)__cookie_law__=(\d+)/);
+				if (cookie_law !== null) {
+					cookie_law = parseInt(cookie_law[1]);
+				}
+				// Only if cookie accept enabled
+				if (cookie_law == 2) {
+					var all = checkStorage();
+					for (var idx in all) {
+						if (all[idx] instanceof RegExp && all[idx].test(c)) return true;
+						if (all[idx] === c) return true;
+					}
+				}
+				return false;
+			}
+
+			if (cookieDesc && cookieDesc.configurable) {
+				Object.defineProperty(d, 'cookie', {
+					get: function() {
+						return cookieDesc.get.call(d);
+					},
+					set: function(val) {
+						if (val.indexOf('__cookie_law__') >= 0) {
+							cookieDesc.set.call(d, val);
+							return;
+						}
+
+						var cookie_law = document.cookie.match(/(?:^|;\ *)__cookie_law__=(\d+)/);
+						if (cookie_law !== null) {
+							cookie_law = parseInt(cookie_law[1]);
+						}
+
+						// Only if cookie accept enabled
+						if (cookie_law == 2) {
+							var c = val.split('=')[0];
+							// cookie marked for removal
+							if (val[0] === '!') cookieDesc.set.call(d, val.slice(1));
+							else if (d.cookieIsAllowed(c)) cookieDesc.set.call(d, val);
+						}
+						else if (cookie_law === null && ciCollectedCookies.indexOf(val) < 0) {
+							ciCollectedCookies.push(val);
+						}
+					}
+				});
+
+				var savedFormData = localStorage.getItem('cookieConsentFormDataTmp');
+				if (savedFormData) {
+					localStorage.removeItem('cookieConsentFormDataTmp')
+					savedFormData = JSON.parse(savedFormData);
+					if (savedFormData) {
+						function fillFormsFromData(data) {
+							document.addEventListener("DOMContentLoaded", function() {
+								Object.keys(data).forEach(formId => {
+									var form = document.querySelector('form#' + formId);
+									if (!form) return;
+
+									Object.keys(data[formId]).forEach(name => {
+										var value = data[formId][name];
+
+										form.querySelectorAll('[name="'+CSS.escape(name) + '"]:not([type="hidden"])').forEach(el => {
+											if (el.type === 'checkbox') {
+												if (Array.isArray(value)) el.checked = value.includes(el.value);
+												else el.checked = Boolean(value);
+											} else if (el.type === 'radio') {
+												el.checked = el.value === value;
+											} else el.value = (value === null || value === undefined) ? '' : value;
+										});
+									});
+								});
+							});
+						}
+
+						fillFormsFromData(savedFormData);
+					}
+				}
+			}
+			d.cookieChangedCategories = function (cookieLaw, allowedCookies = []) {
+				if (window.gtag) {
+					var opts = {
+						'ad_storage': !!cookieLaw && (!Array.isArray(allowedCookies) || allowedCookies.indexOf('gtag:ad_storage') >= 0) ? 'granted' : 'denied',
+						'ad_user_data': !!cookieLaw && (!Array.isArray(allowedCookies) || allowedCookies.indexOf('gtag:ad_user_data') >= 0) ? 'granted' : 'denied',
+						'ad_personalization': !!cookieLaw && (!Array.isArray(allowedCookies) || allowedCookies.indexOf('gtag:ad_personalization') >= 0) ? 'granted' : 'denied',
+						'analytics_storage': !!cookieLaw && (!Array.isArray(allowedCookies) || allowedCookies.indexOf('gtag:analytics_storage') >= 0) ? 'granted' : 'denied',
+					};
+					gtag('consent', 'update', opts);
+					if (!!cookieLaw && Array.isArray(allowedCookies) && Object.values(opts).indexOf('granted') >= 0) {
+						allowedCookies = allowedCookies.concat(['DSID','test_cookie','ar_debug','IDE','FPLC','_ga','_gac_*','_gid','_gat*','__utma','__utmb','__utmc','__utmt','__utmz','__utmv','AMP_TOKEN','FPID','GA_OPT_OUT','_ga_*','_dc_gtm_*','_gaexp','_gaexp_rc','_opt_awcid','_opt_awmid','_opt_awgid','_opt_awkid','_opt_utmc']);
+					}
+				}
+				if (Array.isArray(allowedCookies)) {
+					localStorage.setItem('allowedCookies', JSON.stringify(allowedCookies));
+				}
+
+				document.cookie = '__cookie_law__=' + (2) + '; path=/; expires=Fri, 07 May 2027 23:27:32 GMT';
+
+				var items = ciCollectedCookies;
+				ciCollectedCookies = [];
+				items.forEach(function (item) {
+					d.cookie = item;
+				})
+			}
+
+			d.consentChanged = function () {
+				function collectAllFormsData() {
+					var result = {};
+
+					document.querySelectorAll('form.wb_form').forEach((form) => {
+						var formId = form.id;
+						result[formId] = {};
+
+						form.querySelectorAll('input:not([type="hidden"]), textarea, select').forEach(el => {
+							if (!el.name) return;
+
+							if (el.type === 'checkbox') {
+								if (!result[formId][el.name]) result[formId][el.name] = [];
+								if (el.checked) result[formId][el.name].push(el.value || true);
+								if (!el.checked && result[formId][el.name].length === 0) result[formId][el.name] = false;
+							} else if (el.type === 'radio') {
+								if (el.checked) result[formId][el.name] = el.value;
+								else if (!(el.name in result[formId])) result[formId][el.name] = null;
+							} else {
+								if (result[formId][el.name]) {
+									if (!Array.isArray(result[formId][el.name])) result[formId][el.name] = [result[formId][el.name]];
+									result[formId][el.name].push(el.value);
+								} else result[formId][el.name] = el.value;
+							}
+						});
+					});
+
+					return result;
+				}
+
+				localStorage.setItem('cookieConsentFormDataTmp', JSON.stringify(collectAllFormsData()));
+
+				document.location.reload();
+			}
+		})(document);
+			</script>
+	
+	<title>Контрактное Производство</title>
+	<!--<base href="index.html">--><base href=".">
+	<link rel="canonical" href="production.html">
+	
+	
+						<meta name="viewport" content="width=device-width, initial-scale=1">
+					<meta name="description" content="Контрактное Производство">
+			<meta name="keywords" content="Контрактное Производство">
+			
+	<!-- Facebook Open Graph -->
+		<meta property="og:title" content="Контрактное Производство">
+			<meta property="og:description" content="Контрактное Производство">
+			<meta property="og:image" content="">
+			<meta property="og:type" content="article">
+			<meta property="og:url" content="production.html">
+		<!-- Facebook Open Graph end -->
+
+		<meta name="generator" content="Конструктор сайтов RU-CENTER">
+			<script src="./Контрактное Производство_files/common-bundle.js" type="text/javascript"></script>
+	<script src="./Контрактное Производство_files/a197efe3f88600705a5b10f945141b46-bundle.js" type="text/javascript"></script>
+	<link href="./Контрактное Производство_files/common-bundle.css" rel="stylesheet" type="text/css">
+	<link href="./Контрактное Производство_files/css" rel="stylesheet" type="text/css">
+	<link href="./Контрактное Производство_files/css(1)" rel="stylesheet" type="text/css">
+	<link href="./Контрактное Производство_files/css(2)" rel="stylesheet" type="text/css">
+	<link href="./Контрактное Производство_files/a197efe3f88600705a5b10f945141b46-bundle.css" rel="stylesheet" type="text/css" id="wb-page-stylesheet">
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async="" src="./Контрактное Производство_files/js"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '6390538574');
+</script>
+
+<script>
+	(function() {
+		var anonymize = function() {
+			if (!('ga' in window) || !window.ga) {
+				setTimeout(function() {
+					anonymize();
+				}, 50);
+			} else {
+				ga('set', 'anonymizeIp', true);
+			}
+		};
+		anonymize();
+	})();
+</script>
+<meta name="yandex-verification" content="8cb6f1244c61ac37"><link rel="apple-touch-icon" type="image/png" sizes="120x120" href="https://a-servers.ru/gallery/favicons/favicon-120x120.png"><link rel="icon" type="image/png" sizes="120x120" href="https://a-servers.ru/gallery/favicons/favicon-120x120.png"><link rel="apple-touch-icon" type="image/png" sizes="152x152" href="https://a-servers.ru/gallery/favicons/favicon-152x152.png"><link rel="icon" type="image/png" sizes="152x152" href="https://a-servers.ru/gallery/favicons/favicon-152x152.png"><link rel="apple-touch-icon" type="image/png" sizes="180x180" href="https://a-servers.ru/gallery/favicons/favicon-180x180.png"><link rel="icon" type="image/png" sizes="180x180" href="https://a-servers.ru/gallery/favicons/favicon-180x180.png"><link rel="icon" type="image/png" sizes="192x192" href="https://a-servers.ru/gallery/favicons/favicon-192x192.png"><link rel="apple-touch-icon" type="image/png" sizes="60x60" href="https://a-servers.ru/gallery/favicons/favicon-60x60.png"><link rel="icon" type="image/png" sizes="60x60" href="https://a-servers.ru/gallery/favicons/favicon-60x60.png"><link rel="apple-touch-icon" type="image/png" sizes="76x76" href="https://a-servers.ru/gallery/favicons/favicon-76x76.png"><link rel="icon" type="image/png" sizes="76x76" href="https://a-servers.ru/gallery/favicons/favicon-76x76.png"><link rel="icon" type="image/png" href="https://a-servers.ru/gallery/favicons/favicon.png">  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date(); k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(95609475, "init", {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: true
+    });
+    </script>
+	<script type="text/javascript">
+	window.useTrailingSlashes = true;
+	window.disableRightClick = false;
+	window.currLang = 'ru';
+</script>
+		
+	<!--[if lt IE 9]>
+	<script src="js/html5shiv.min.js"></script>
+	<![endif]-->
+
+		<script type="text/javascript">
+		$(function() {
+			if (window.gtag) {
+				window.gtag('consent', 'default', {
+					'ad_storage': document.cookieIsAllowed('gtag:ad_storage') ? 'granted' : 'denied',
+					'ad_user_data': document.cookieIsAllowed('gtag:ad_user_data') ? 'granted' : 'denied',
+					'ad_personalization': document.cookieIsAllowed('gtag:ad_personalization') ? 'granted' : 'denied',
+					'analytics_storage': document.cookieIsAllowed('gtag:analytics_storage') ? 'granted' : 'denied',
+					'wait_for_update': 500
+				});
+			}
+
+			
+			var cookie_law = document.cookie.match(/(?:^|;\ *)__cookie_law__=(\d+)/);
+			if (cookie_law !== null) {
+				cookie_law = parseInt(cookie_law[1]);
+			}
+			if (cookie_law !== 2 || 0) {
+				var block = $('<div>')
+					.addClass('wb_cookie_policy')
+					.css({
+						backgroundColor: "rgba(0, 0, 0, 0.66)",
+						minHeight: "0%"					});
+				let policyMessage = $('<div class="policy-message">')
+						.html("<p>\u041f\u0440\u043e\u0434\u0430\u043b\u0436\u0430\u044f \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c\u0441\u044f \u0441\u0430\u0439\u0442\u043e\u043c \u0432\u044b \u043f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u043b\u044f\u0435\u0442\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u0438\u0435 \u043d\u0430 \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0443 \u0432\u0430\u0448\u0438\u0445 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0445 \u0434\u0430\u043d\u043d\u044b\u0445 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u0441\u0435\u0440\u0432\u0438\u0441\u043e\u0432 \u0432\u0435\u0431-\u0430\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0438<\/p>\n")
+						.css({
+							color: "#ffffff",
+							fontFamily: "Arial,Helvetica,sans-serif",
+							fontSize: 14						});
+				var btnWrapper = $('<div class="policy-button">');
+
+									policyMessage.appendTo(block);
+					btnWrapper.appendTo(block);
+				
+				var cookiePolicyButtonText = "\u0421\u043e\u0433\u043b\u0430\u0441\u0435\u043d";
+				var cookiePolicyRejectButtonText = "\u041e\u0442\u043a\u043b\u043e\u043d\u0438\u0442\u044c";
+				var cookiePolicyCustomizeButtonText = "";
+				var cookiePolicyList = [];
+				if (window.gtag) {
+					cookiePolicyList = cookiePolicyList.concat([{"displayName":"Google Ad Storage","name":"gtag:ad_storage","description":"\u0420\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0442\u044c \u0434\u0430\u043d\u043d\u044b\u0435, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 \u0444\u0430\u0439\u043b\u044b cookie (\u0441\u0430\u0439\u0442\u044b) \u0438\u043b\u0438 \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440\u044b \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432 (\u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f), \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0441 \u0440\u0435\u043a\u043b\u0430\u043c\u043e\u0439.","necessary":false},{"displayName":"\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u043a\u0438\u0435 \u0434\u0430\u043d\u043d\u044b\u0435 Google","name":"gtag:ad_user_data","description":"\u0423\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442 \u0441\u0442\u0430\u0442\u0443\u0441 \u0441\u043e\u0433\u043b\u0430\u0441\u0438\u044f \u043d\u0430 \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0443 \u0432 Google \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u043a\u0438\u0445 \u0434\u0430\u043d\u043d\u044b\u0445, \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0445 \u0441 \u043e\u043d\u043b\u0430\u0439\u043d-\u0440\u0435\u043a\u043b\u0430\u043c\u043e\u0439.","necessary":false},{"displayName":"Google Personalization","name":"gtag:ad_personalization","description":"\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u0441\u0442\u0430\u0442\u0443\u0441 \u0441\u043e\u0433\u043b\u0430\u0441\u0438\u044f \u043d\u0430 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u0443\u044e \u0440\u0435\u043a\u043b\u0430\u043c\u0443.","necessary":false},{"displayName":"Google Analytics Storage","name":"gtag:analytics_storage","description":"\u0420\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0442\u044c \u0434\u0430\u043d\u043d\u044b\u0435, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 \u0444\u0430\u0439\u043b\u044b cookie (\u0441\u0430\u0439\u0442\u044b) \u0438\u043b\u0438 \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440\u044b \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432 (\u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f), \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0441 \u0430\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u043e\u0439, \u0442\u0430\u043a\u0438\u0435 \u043a\u0430\u043a \u0434\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u043e\u0441\u0435\u0449\u0435\u043d\u0438\u044f.","necessary":false}]);
+				}
+				if (cookiePolicyList && cookiePolicyList.length) {
+					var modalHeader = $('<div>').addClass('modal-header')
+						.append(
+							$('<button>').addClass('close').attr('data-dismiss', 'modal').append(
+								$('<i class="ti ti-x wb-close-icon"></i>')
+							)
+						).append(
+							$('<h4>').text(cookiePolicyCustomizeButtonText)
+						);
+					var modalContent = $('<div>').addClass('modal-body').css({maxHeight: '80vh', overflow: 'auto'});
+
+					cookiePolicyList.map(function (cookie) {
+							modalContent.append(
+								$('<div>')
+									.attr('data-cookies', cookie.name)
+									.addClass('checkbox material-switch')
+									.append(
+										$('<input>')
+											.attr('id', 'cookie' + cookie.name)
+											.attr('type', 'checkbox')
+											.attr('value', 1)
+											.attr('checked', true)
+											.attr('name', cookie.name)
+											.attr('disabled', cookie.necessary ? true : null)
+									)
+									.append($('<label>')
+										.attr('for', 'cookie' + cookie.name)
+									)
+									.append(
+										$('<div>')
+											.addClass('text-left material-switch-label')
+											.append(
+												$('<div>')
+													.css({display: 'inline-block', textAlign: 'left'})
+													.append(cookie.name ?
+														$('<b>')
+															.text(cookie.displayName ? cookie.displayName : cookie.name)
+															.append(cookie.necessary ? '<i class="' + (typeof legacyToTablerClass === 'function' ? legacyToTablerClass('fa fa-asterisk') : 'fa fa-asterisk') + '" style="color: red;margin-left: 0.5em;font-size: 0.7em;vertical-align: super;" aria-hidden="true"></i>' : '')
+														: ''
+													)
+													.append(cookie.description ? $('<p>').addClass('small').html(cookie.description) : '')
+											)
+									)
+							);
+					});
+					var modalFooter = $('<div>').addClass('modal-footer').append(
+						$('<button type="submit" class="btn btn-primary"></button>')
+							.text(cookiePolicyButtonText)
+					);
+					var modal = $('<div>').addClass('modal cookie-policy-modal fade').attr('role', 'dialog').append(
+						$('<div>').addClass('modal-dialog modal-md').attr('role', 'document').append(
+							$('<form id="customCookiesForm">').addClass('modal-content form-horizontal')
+								.append(modalHeader)
+								.append(modalContent)
+								.append(modalFooter)
+								.submit(function (e) {
+									e.preventDefault();
+
+									var names = cookiePolicyList.filter(cookie => cookie.necessary).map(function (field) {
+										return field.name.split(',').map(function (item) { return item.trim(); });
+									}).flat();
+
+									var selectedNames = $(e.target).serializeArray().map(function (field) {
+										if (typeof field.name === 'string') {
+											return field.name.split(',').map(function (item) { return item.trim(); });
+										}
+										return field.name;
+									}).flat();
+
+									if (document.cookieChangedCategories) {
+										document.cookieChangedCategories(1, names.concat(selectedNames));
+									}
+
+									modal.modal('hide');
+									modal.on('hidden.bs.modal', function () {
+										block.remove();
+									});
+
+									document.consentChanged();
+									return false;
+								})
+						)
+					).appendTo('body');
+				}
+
+				if (cookiePolicyRejectButtonText) {
+				$('<button>')
+						.attr({type: 'button'})
+						.css({
+							backgroundColor: "#cccccc",
+							color: "#ffffff",
+							fontFamily: "Arial,Helvetica,sans-serif",
+							fontSize: 14,
+							marginRight: '5px',
+							marginLeft: '5px'
+						})
+						.text(cookiePolicyRejectButtonText)
+						.on('click', function() {
+							if (cookiePolicyList && cookiePolicyList.length && cookiePolicyCustomizeButtonText) {
+								var names = cookiePolicyList.filter(cookie => cookie.necessary).map(function (field) {
+									return field.name.split(',').map(function (item) { return item.trim(); });
+								}).flat();
+								// Save only required cookies
+								if (document.cookieChangedCategories) document.cookieChangedCategories(1, names);
+							} else {
+								// Save no cookies
+								if (document.cookieChangedCategories) document.cookieChangedCategories(0, []);
+							}
+
+							block.remove();
+							document.consentChanged();
+						})
+						.appendTo(btnWrapper);
+				}
+
+				if (cookiePolicyList && cookiePolicyList.length && cookiePolicyCustomizeButtonText) {
+					$('<button>')
+						.attr({type: 'button'})
+						.css({
+							backgroundColor: "#5cb85c",
+							color: "#ffffff",
+							fontFamily: "Arial,Helvetica,sans-serif",
+							fontSize: 14,
+							marginRight: '5px',
+							marginLeft: '5px'
+						})
+						.text(cookiePolicyCustomizeButtonText)
+						.on('click', function () {
+							modal.modal('toggle');
+						})
+						.appendTo(btnWrapper);
+				}
+
+				if (cookiePolicyButtonText) {
+					$('<button>')
+						.attr({type: 'button'})
+						.css({
+							backgroundColor: "#5cb85c",
+							color: "#ffffff",
+							fontFamily: "Arial,Helvetica,sans-serif",
+							fontSize: 14,
+							marginRight: '5px',
+							marginLeft: '5px'
+						})
+						.text(cookiePolicyButtonText)
+						.on('click', function () {
+							if ($('#customCookiesForm').length) {
+								$('#customCookiesForm').submit();
+								return;
+							}
+
+							if (document.cookieChangedCategories) {
+								document.cookieChangedCategories(1, ['*']);
+							}
+
+							block.remove();
+							document.consentChanged();
+						})
+						.appendTo(btnWrapper);
+				}
+
+				$(document.body).append(block);
+
+                if (block.height() >= $(window).height() * 0.4) {
+                    block.addClass('center');
+                }
+			}
+		});
+	</script>
+		<script type="text/javascript">
+		$(function () {
+});    </script>
+</head>
+
+
+<body class="site site-lang-ru "><div id="wb_root" class="root wb-layout-vertical"><div class="wb_sbg"></div><div id="wb_header_a197efe3f88600705a5b10f945141b46" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a18bd97da3a40006f4fe80285d93b780" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a18b6fc52ddc191b7b82cf4feaf548c0" class="wb_element wb-anim wb-anim-fade-in-none wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-absolute"><div id="a197f0696a63005142dbcb8bf7072838" class="wb_element wb_element_picture" data-plugin="Picture" title=""><div class="wb_picture_wrap"><div class="wb-picture-wrapper"><img loading="lazy" alt="" src="./Контрактное Производство_files/5e07387eb562f150143e3c3d40ee2867.jpg" class="wb-picture-mode-default"><img loading="lazy" alt="" src="./Контрактное Производство_files/aa316d816c537602792d7ad5a3e72b13_fit.jpg" class="wb-picture-mode wb-picture-mode-phone"><img loading="lazy" alt="" src="./Контрактное Производство_files/aa316d816c537602792d7ad5a3e72b13_fit.jpg" class="wb-picture-mode wb-picture-mode-tablet"><img loading="lazy" alt="" src="./Контрактное Производство_files/aa316d816c537602792d7ad5a3e72b13_fit.jpg" class="wb-picture-mode wb-picture-mode-desktop"><img loading="lazy" alt="" src="./Контрактное Производство_files/aa316d816c537602792d7ad5a3e72b13_fit.jpg" class="wb-picture-mode wb-picture-mode-tv"></div></div></div><div id="a18b6fc52ddc1bf0be35083f6e3d4c90" class="wb_element wb-menu wb-prevent-layout-click wb-menu-mobile" data-plugin="Menu"><span class="btn btn-default btn-collapser"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></span><ul class="hmenu" dir="ltr" style="top: 162px; max-height: calc(-162px + 98vh);"><li><a href="index.html" data-popup-processed="true">Главное</a></li><li><a href="projects.html" data-popup-processed="true">Наши проекты</a></li><li><a href="partners.html" data-popup-processed="true">Наши партнеры</a></li><li><a href="sys-integration.html" data-popup-processed="true">Системная интеграция</a></li><li class="wb_this_page_menu_item active"><a href="production.html" data-popup-processed="true">Контрактное производство</a></li><li><a href="contacts.html" data-popup-processed="true">Контакты</a></li><li><a href="support.html" data-popup-processed="true">Техническая поддержка</a></li></ul><div class="clearfix"></div></div></div></div><div id="a18fb09f662a00fc38061d3d8df27e2c" class="wb_element wb-anim-entry wb-anim wb-anim-fade-in-none wb-layout-element" data-plugin="LayoutElement" data-wb-anim-entry-time="0.6" data-wb-anim-entry-delay="0"><div class="wb_content wb-layout-horizontal"><div id="a18fb09f6636001068cb860d1c4e919e" class="wb_element wb-anim-entry wb-anim wb-anim-fade-in-none wb-layout-element" data-plugin="LayoutElement" data-wb-anim-entry-time="0.6" data-wb-anim-entry-delay="0"><div class="wb_content wb-layout-vertical"><div id="a18fb09f668b007b8fef60fc26ffbc77" class="wb_element wb-menu wb-prevent-layout-click wb-menu-mobile" data-plugin="Menu"><span class="btn btn-default btn-collapser"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></span><ul class="hmenu" dir="ltr" style="top: 0px; max-height: calc(0px + 98vh);"><li><a href="index.html" data-popup-processed="true">Главное</a></li><li><a href="projects.html" data-popup-processed="true">Наши проекты</a></li><li><a href="partners.html" data-popup-processed="true">Российские решения</a></li><li><a href="https://a-servers.ru/%D0%98%D0%BC%D0%BF%D0%BE%D1%80%D1%82%D0%BD%D0%BE%D0%B5-%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/" data-popup-processed="true">Импорт</a></li><li><a href="contacts.html" data-popup-processed="true">Контакты</a></li></ul><div class="clearfix"></div></div><div id="a18fb09f6642003934c6979ea3f7afd5" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h1 class="wb-stl-heading1">А-СЕРВЕРС</h1>
+</div><div id="a18fb09f665c00bca9bc4cde9387ff5e" class="wb_element wb_text_element wb-anim-entry wb-anim wb-anim-fade-in-none" data-plugin="TextArea" data-wb-anim-entry-time="4" data-wb-anim-entry-delay="0" style=" line-height: normal;"></div></div></div></div></div></div></div></div></div><div id="wb_main_a197efe3f88600705a5b10f945141b46" class="wb_element wb-layout-element" data-plugin="LayoutElement" style="min-height: 0px;"><div class="wb_content wb-layout-vertical"><div id="a197efe3f96f070bd22c81318bdadad4" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a197efe3f96e05f6aff3357721cf88cf" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a197efe3f96e06087f051ed14ac183ad" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19a1b147080007010d961c49883c10c" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19a1b14708001d2b32e68dfaae369f6" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19a1b14c61b0059e4e49cc81cfda140" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11" style="text-align: center;">Мы работаем по &nbsp;44-ФЗ и 223-ФЗ и оказываем помощь в организации закупок</h4>
+
+<h4 class="wb-stl-custom11" style="text-align: center;">нужного оборудования и разработке&nbsp;технического задания.</h4>
+</div><div id="a19a1b15a528000578e059258ede4d57" class="wb_element" data-plugin="Button"><a class="wb_button" href="mailto:manager@a-servers.ru" target="_blank" data-popup-processed="true"><span><svg xmlns="http://www.w3.org/2000/svg" width="1793.982" height="1793.982" viewBox="0 0 1793.982 1793.982" style="display: inline-block; vertical-align: middle; position: relative; top: -1px; height: 1em; width: 1em; overflow: visible; direction: ltr;"><text x="129.501415" y="1537.02" font-size="1792" fill="currentColor" style="font-family: &quot;FontAwesome&quot;"></text></svg>&nbsp;Оставить запрос на ТЗ</span></a></div></div></div></div></div><div id="a197efe3f96e0711e0db2a22bb6d92e9" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11" style="text-align: center;"><span style="background-color: rgba(0, 0, 0, 0); font-size: 22px; line-height: 31.78px;">Контрактное производство</span></h4>
+
+<p>&nbsp;</p>
+
+<p style="text-align: center;"><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">A-СЕРВЕРС&nbsp;является российским производителем серверного, сетевого оборудования и комплектующих, п</span></p>
+
+<p style="text-align: center;"><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">редлагая контрактное производство под собственной торговой маркой.</span></p>
+
+<p style="text-align: center;"><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">Мы тщательно подходим к выбору производственных предприятий для изготовления продукции под нашей маркой. </span></p>
+
+<p style="text-align: center;">&nbsp;</p>
+
+<p style="text-align: center;"><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">Все заводы сертифицированы по международным стандартам, включая:</span></p>
+
+<p style="text-align: center;"><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">&nbsp;<strong> &nbsp; EN55032&nbsp;(Электромагнитная совместимость мультимедийного оборудования)</strong></span></p>
+
+<p style="text-align: center;"><strong><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">&nbsp; &nbsp; 47CFR (Требования Федеральной комиссии по связи США — FCC)</span></strong></p>
+
+<p style="text-align: center;"><strong><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">&nbsp; &nbsp; IEC-6231 (Международные стандарты по надежности и безопасности электрооборудования)</span></strong></p>
+
+<p style="text-align: center;">&nbsp;</p>
+
+<p style="text-align: center;"><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">Контрактное производство позволяет нам предлагать гибкие условия сотрудничества, кастомизацию продукции под нужды заказчика,</span></p>
+
+<p style="text-align: center;"><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">а также конкурентные цены без компромисса по качеству.</span></p>
+
+<p style="text-align: center;"><span style="font-size: 16px; background-color: rgba(0, 0, 0, 0); color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; line-height: 24px;">Выбирая нас в качестве партнера, вы получаете технологически современное оборудование, высокую скорость поставок и поддержку на всех стадиях жизненного цикла продукта. Мы гарантируем надежность и полную совместимость нашего оборудования с мировыми стандартами.</span></p>
+
+<p>&nbsp;</p>
+</div><div id="a197efe3f96f0b00d2f7f68e4e06484e" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"></div></div></div></div></div><div id="a197efe3f96f0c34e27ade1056487268" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a197efe3f96e0914daa9adf64a77531c" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a197efe3f96f0eddac0fd3114018b1b6" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"></div></div><div id="a197eff1b94000be9d7d366a5590de75" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a197eff1b7fb00eee2123a0f4816d8d0" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a197eff1b7fb019edc8cbaf999614273" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a197eff1b7fb02095e1dc4c8218e7c4e" class="wb_element wb_element_picture" data-plugin="Picture" title=""><div class="wb_picture_wrap"><div class="wb-picture-wrapper"><img loading="lazy" alt="" src="./Контрактное Производство_files/600x600"></div></div></div><div id="a197eff1b7fb047743cc3e6b3ab7f1f5" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Активный оптический кабель&nbsp;совместимый,&nbsp; QSFP28-100G-AOC5M, 5м</h4>
+</div><div id="a197eff1b7fb03017363ee7818f18cce" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена: <strong>1349р</strong></span></p>
+</div><div id="a197eff1b7fb05f75c2d2206697af99b" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Активный оптический кабель, совместимый, QSFP28-100G-AOC5M</p>
+
+<p class="wb-stl-custom12">(CISCO compatible)<br>
+Длина 5 м. Гарантия 5 лет</p>
+</div><div id="a197f009920f006de5a02884e7829bf7" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/aoc5m/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a197f00aa609002b8e8b6e269ad99a8f" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a197f00aa60b00ed944b64512c316f99" class="wb_element wb_element_picture" data-plugin="Picture" title=""><div class="wb_picture_wrap"><div class="wb-picture-wrapper"><img loading="lazy" alt="" src="./Контрактное Производство_files/b28f4018834c7a00bcfb99e0adfc0dac_fit.jpg"></div></div></div><div id="a197f00aa60e00bf43e1dc26aafffd36" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Активный оптический кабель&nbsp;совместимый,&nbsp; QSFP28-100G-AOC5M, 7м</h4>
+</div><div id="a197f00aa6100057d2d7d979b8cf3337" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена: <strong>2349р</strong></span></p>
+</div><div id="a197f00aa61200be5e4c9d5f0feda642" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Активный оптический кабель, совместимый, QSFP28-100G-AOC5M</p>
+
+<p class="wb-stl-custom12">(CISCO compatible)<br>
+Длина 7&nbsp;м. Гарантия 5 лет</p>
+</div><div id="a197f00aa61400e4a6f6dadaf20663f6" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/aoc7m/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a197f00aadbb00528dfdf34ac5041481" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a197f00aadbd00e636e8e109df086bb7" class="wb_element wb_element_picture" data-plugin="Picture" title=""><div class="wb_picture_wrap"><div class="wb-picture-wrapper"><img loading="lazy" alt="" src="./Контрактное Производство_files/600x600"></div></div></div><div id="a197f00aadbf00a40fc4d8bdad7131e8" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Активный оптический кабель&nbsp;совместимый,&nbsp; QSFP28-100G-AOC5M, 10м</h4>
+</div><div id="a197f00aadc10034155cca897e40593b" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена: <strong>3349р</strong></span></p>
+</div><div id="a197f00aadc300becaa0989126b431ff" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Активный оптический кабель, совместимый, QSFP28-100G-AOC5M</p>
+
+<p class="wb-stl-custom12">(CISCO compatible)<br>
+Длина 10&nbsp;м. Гарантия 5 лет</p>
+</div><div id="a197f00aadc6008699d4d8c9c5b4145b" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/aoc10m/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div></div></div><div id="a19be2eb286c00dedc7cf1f4d370037a" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19be2eb286f00fd386b06f92743b141" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be2eb2876003abda5dd68ad231e74" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-1M</h4>
+</div><div id="a19be2eb287b00dcebc15d6c46923e16" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be2eb288200e9472f7d0b6790e78e" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-1M<br>
+Длина 1м</p>
+</div><div id="a19be2eb2889005f5695e8009ec30cc7" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-S2LC-2LC-OM3MM-1M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be2eb289500db43165ee29237f027" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be2eb28a10053cc8191ccc8680934" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-2M</h4>
+</div><div id="a19be2eb28a500f0ece5129b6c3bf297" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be2eb28ab0044e223254fac6f1c16" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-2M<br>
+Длина 2&nbsp;м</p>
+</div><div id="a19be2eb28af00cfcbe0b4ddab4cebfb" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-S2LC-2LC-OM3MM-2M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be2eb28c1003dbbd5588ebb5a973f" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be2eb28c8001cb9c35f4ab117aca9" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-3M</h4>
+</div><div id="a19be2eb28cc008d7b9dbc07f0d81fa9" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена: <b>по запросу</b></span></p>
+</div><div id="a19be2eb28d0002ed074470640a7bf66" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-3M<br>
+Длина 3&nbsp;м</p>
+</div><div id="a19be2eb28d40081e589a16484a51e2c" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-S2LC-2LC-OM3MM-3M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div></div></div><div id="a19be2edec7b00a9bbe58acd017c4691" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19be2edec7e006d491bd534abaf82ef" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be2edec86003c15600b31c7567ef7" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-7M</h4>
+</div><div id="a19be2edec8c00e84fb1498dc943b56f" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be2edec9000280efab06bc4a00b21" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-7M<br>
+Длина 7 м</p>
+</div><div id="a19be2edec980075ecc0896b85a7d260" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-S2LC-2LC-OM3MM-7M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be2edeca00025945fe94de2cb1457" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be2edeca60005c8ea5880de656f18" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-10M</h4>
+</div><div id="a19be2edecaa0003ead7d02d68baa9e2" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be2edecae00b6eeac34e9983c70be" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Патч-Корд&nbsp;A-S2LC-2LC-OM3MM-10M<br>
+Длина 10&nbsp;м</p>
+</div><div id="a19be2edecb200016111ef563963c198" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-S2LC-2LC-OM3MM-10M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be2edecb90053e09942d4220ad1e5" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be2edecbf0053baaf5a0db271277f" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Патч-Корд&nbsp;A-S2LC-2LC-OM4MM-1.5M</h4>
+</div><div id="a19be2edecc2000034f33b9f3506f239" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена: <b>по запросу</b></span></p>
+</div><div id="a19be2edecc70077e65d82f4bc826d92" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Патч-КордA-S2LC-2LC-OM4MM-1.5M<br>
+Длина 1.5 м</p>
+</div><div id="a19be2edeccb00d2d3c4568464a3b386" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-S2LC-2LC-OM4MM-1-5M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div></div></div><div id="a19be2eff9df0017957633f05be4ca12" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19be2eff9e400310c196dd618dff223" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be2eff9ed00ce463a4a16e095b071" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Патч-Корд&nbsp;A-S2LC-2SC-SM-1M</h4>
+
+<p>&nbsp;</p>
+</div><div id="a19be2eff9f200d531c6d41d5c5a921b" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be2eff9f7008a6bb1e1cb94322d33" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Патч-Корд&nbsp;A-S2LC-2SC-SM-1M<br>
+Длина 1&nbsp;м</p>
+</div><div id="a19be2eff9fc001100f279cf6be30bb0" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-S2LC-2SC-SM-1M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be2effa06005692d07d0c08a46659" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be2effa0e00d8794cbd5129a48a4b" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Патч-Корд&nbsp;A-S2LC-2SC-SM-2M</h4>
+
+<p>&nbsp;</p>
+</div><div id="a19be2effa1300f4167a467961997330" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be2effa170029fb45393cea1adb55" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Патч-Корд&nbsp;A-S2LC-2SC-SM-2M<br>
+Длина 2&nbsp;м</p>
+</div><div id="a19be2effa1d00665a884100997cc6d0" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-S2LC-2SC-SM-2M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be2effa240070a70ce31896b0764c" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be2effa2b0072fd081a8d3a1e15f4" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Патч-Корд&nbsp;A-S2LC-2SC-SM-3M</h4>
+
+<p>&nbsp;</p>
+</div><div id="a19be2effa300019a6ca23581ba6403f" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена: <b>по запросу</b></span></p>
+</div><div id="a19be2effa340094218f47fd966ef979" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Патч-Корд&nbsp;A-S2LC-2SC-SM-3M<br>
+Длина 3&nbsp;м</p>
+</div><div id="a19be2effa3900816194b80a438de22c" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-S2LC-2SC-SM-3M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div></div></div><div id="a19be30b582a008c1001bedf1fc67037" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19be30b582e0015443bc37affb9bfde" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be30b583a007ee53ba403ee4535b1" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Активный оптический кабель&nbsp;совместимый,&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SQSFP-100G-AOC1M</h4>
+</div><div id="a19be30b58410061b0682ec0eb68f4e6" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be30b584500eaff2e5c28e16a5bfb" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Активный оптический кабель,&nbsp;&nbsp;A-SQSFP-100G-AOC1M</p>
+
+<p class="wb-stl-custom12">Длина 1 м</p>
+</div><div id="a19be30b584a008ea154cb74ac826e7d" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SQSFP-100G-AOC1M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be30b5855002a4018af8690a29260" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be30b585e00336edc4e5df8150654" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Активный оптический кабель&nbsp;совместимый,&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SQSFP-100G-AOC5M</h4>
+</div><div id="a19be30b586400720371acf0275bc7c2" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be30b58690008c9535070849ef298" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Активный оптический кабель,&nbsp;&nbsp;A-SQSFP-100G-AOC5M</p>
+
+<p class="wb-stl-custom12">Длина 5 м</p>
+</div><div id="a19be30b586d00c348106c06c45e1b78" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SQSFP-100G-AOC5M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be30b5876000a002fa765181d95b6" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be30b587c008fc25fafc301390168" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Активный оптический кабель&nbsp;совместимый,&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SQSFP-40G-AOC1M</h4>
+</div><div id="a19be30b588200909f4d8a72aa230837" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена: <b>по запросу</b></span></p>
+</div><div id="a19be30b5888008477d54781cbe5e6c5" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Активный оптический кабель,&nbsp;A-SQSFP-40G-AOC1M</p>
+
+<p class="wb-stl-custom12">Длина 1&nbsp;м</p>
+</div><div id="a19be30b588e003ad6b3b8c691c6d880" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SQSFP-40G-AOC1M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div></div></div><div id="a19be310257b00c1a3066ebf78fb11b7" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19be310257f00fed1671299e4cb2ef8" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be310258b0006ebc8498994d3e246" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Активный оптический кабель&nbsp;совместимый,&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SQSFP-10G-AOC1M</h4>
+</div><div id="a19be3102593005f01804e244974f09f" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be310259a00b4817a3e434714bdcf" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Активный оптический кабель,&nbsp;&nbsp;A-SQSFP-10G-AOC1M</p>
+
+<p class="wb-stl-custom12">Длина 1 м</p>
+</div><div id="a19be31025a1009aa914093fb215cdc0" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SQSFP-10G-AOC1M/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be31025ac00a5a8a5d9d6a8244620" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be31025b600bab774754d8bc830a1" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Оптический трансивер&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SSFP-1G-SX</h4>
+
+<h4 class="wb-stl-custom11"><span style="color:#ffffff;">A-SSFP-1G-SX</span><span style="color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 14px;">FF.</span></h4>
+</div><div id="a19be31025bd0062ef55cb0d8677e65b" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be31025c4001e8bca63267902fba6" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Оптический трансивер&nbsp;A-SSFP-1G-SX</p>
+
+<p class="wb-stl-custom12">&nbsp;</p>
+
+<p class="wb-stl-custom12">&nbsp;</p>
+</div><div id="a19be31025cb00b074f5c845bf763b76" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SSFP-1G-SX/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be31025d5009fdb0ad1dd59e9855f" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be31025de0011a04383be6076da3e" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Оптический трансивер&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SQSFP-40G-LR4<span style="color:#ffffff;">A</span></h4>
+
+<h4 class="wb-stl-custom11"><span style="color:#ffffff;">-SSFP-1G-SX</span><span style="color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20.22px;">FF.</span></h4>
+</div><div id="a19be31025e40032646d8c3fa46fa785" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена: <b>по запросу</b></span></p>
+</div><div id="a19be31025ea007f777aebe565b487d4" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Оптический трансивер&nbsp;A-SQSFP-40G-LR4</p>
+
+<p class="wb-stl-custom12">&nbsp;</p>
+
+<p class="wb-stl-custom12">&nbsp;</p>
+</div><div id="a19be31025f100f97852d422152b1ef0" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SQSFP-40G-LR4/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div></div></div><div id="a19be316896700e35522166585992787" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19be316896b00441d3a9691ada4db52" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be31689760081d01aa71a49ecf390" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Оптический трансивер&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SSFP-10G-SR</h4>
+
+<h4 class="wb-stl-custom11"><span style="color:#ffffff;">A-SSFP-1G-SX</span><span style="color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20.22px;">FF.</span></h4>
+</div><div id="a19be316897e007ea62cfb5b777be17e" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be3168984006d29dffb32c43aa8a2" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Активный оптический кабель,&nbsp;A-SSFP-10G-SR</p>
+
+<p class="wb-stl-custom12">&nbsp;</p>
+</div><div id="a19be316898a001fdc5412ede206d3d5" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SSFP-10G-SR/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be3168994005793bc7ed9aa321d31" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be316899e0066086da27ba2b57709" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Оптический трансивер&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SSFP-10G-SR-MM850<span style="color:#ffffff;">A-SSFP-1G-SX</span><span style="color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 14px;">FF.</span></h4>
+</div><div id="a19be31689a400824be41c15970563b6" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be31689aa006380bf076928f4f6ca" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Оптический трансивер&nbsp;A-SSFP-10G-SR-MM850</p>
+
+<p class="wb-stl-custom12">&nbsp;</p>
+</div><div id="a19be31689b00004d53c4240f6445d9d" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SSFP-10G-SR-MM850/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div><div id="a19be31689ba009d7893822898e32328" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be31689c300f3e9675a9a443e4d7c" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Трансивер&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SGLC-TE<span style="color:#ffffff;">A</span></h4>
+
+<h4 class="wb-stl-custom11"><span style="color:#ffffff;">-SSFP-1G-SX</span><span style="color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20.22px;">FF.</span></h4>
+</div><div id="a19be31689c9002a985acbc3510c5e8b" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена: <b>по запросу</b></span></p>
+</div><div id="a19be31689d000c7bb01e3cbff17dcec" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Оптический трансивер&nbsp;A-SGLC-TE</p>
+
+<p class="wb-stl-custom12">&nbsp;</p>
+
+<p class="wb-stl-custom12">&nbsp;</p>
+</div><div id="a19be31689d600c34602f59eb4ebc9bd" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SGLC-TE/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div></div></div><div id="a19be3189a5e00e6f74423b86c2f90e7" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19be3189a63007b12ad80bb286ab757" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19be3189a6e003833a714b8a7244a0b" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h4 class="wb-stl-custom11">Оптический трансивер&nbsp;</h4>
+
+<h4 class="wb-stl-custom11">A-SSFP-SX-MM850D<span style="color:#ffffff;">A-SSFP-1G-SX</span><span style="color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20.22px;">FF.</span></h4>
+</div><div id="a19be3189a7500f14beb0b313119e210" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12"><span class="text-nocut">Цена:&nbsp;<b>по запросу</b>&nbsp;</span></p>
+</div><div id="a19be3189a7c0006abe422f408932b93" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom12">Оптический трансивер</p>
+
+<p class="wb-stl-custom12">A-SSFP-SX-MM850D</p>
+</div><div id="a19be3189a830000a6b8bbaa1d53b753" class="wb_element" data-plugin="Button"><a class="wb_button" href="https://a-servers.ru/A-SSFP-SX-MM850D/" data-popup-processed="true"><span>Подробнее</span></a></div></div></div></div></div></div></div></div></div><div id="a197efe3f970034349cfdfc4b46afec2" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"></div></div></div></div></div></div><div id="a197efe3f97100ec2ab862460386b9c0" class="wb_element wb-elm-orient-horizontal" data-plugin="Line"><div class="wb-elm-line"></div></div></div></div><div id="wb_footer_a197efe3f88600705a5b10f945141b46" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a18bc531f61f00bfaceaf56050b304c7" class="wb_element wb-layout-element wb-layout-has-link" data-plugin="LayoutElement"><a class="wb-layout-link" href="sys-integration.html" data-popup-processed="true"></a><div class="wb_content wb-layout-horizontal"><div id="a1900cd091be0050608943f0df79dce9" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"></div></div><div id="a19b417e40a600aae4b40281e3a83193" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19b417e40a601a9397b7204172f00ef" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19b417e40a6020dcdf79c475fc4bb0b" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19b417e40a603c1e0ed338dc8c43182" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><h2 class="wb-stl-custom29" style="text-align: left;"><strong><span style="color:rgba(255,255,255,1);">Контакты</span></strong></h2>
+</div><div id="a19b417e40a6044a2ae9aa2750003a12" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19b417e40a605675eba53fca9397331" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom28"><strong><span style="color:rgba(255,255,255,1);">Адрес:</span></strong></p>
+
+<p class="wb-stl-custom28">Москва,&nbsp;<span style="color:rgba(255,255,255,1);">ул. Кирпичная 6,&nbsp;105118&nbsp;</span></p>
+
+<p class="wb-stl-custom28"><strong>ИНН/КПП:</strong></p>
+
+<p class="wb-stl-custom28">9709088001/770901001</p>
+</div><div id="a19b417e40a606f6f6893dc2e221ed9d" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom28"><strong><span style="color:rgba(255,255,255,1);">Тел.:</span></strong></p>
+
+<p class="wb-stl-custom28"><span style="color:rgba(255,255,255,1);"><span dir="ltr" style="direction: ltr;"><span dir="ltr" style="direction: ltr;">+7 800 700&nbsp;42 88</span></span></span></p>
+
+<p class="wb-stl-custom28"><strong><span style="color:rgba(255,255,255,1);">Эл. почта:</span></strong></p>
+
+<p class="wb-stl-custom28"><span style="color:rgba(255,255,255,1);">manager@a-servers.ru</span></p>
+</div></div></div></div></div><div id="a19b417e40a607a1d496f9cb97294ebd" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-vertical"><div id="a19b4186afbe006e9b67c1479c76deb8" class="wb_element wb_element_picture wb-prevent-layout-click" data-plugin="Picture" title=""><div class="wb_picture_wrap"><div class="wb-picture-wrapper"><script type="text/javascript">
+					$("#a19b4186afbe006e9b67c1479c76deb8").on("click touchstart touchend touchmove", function(e) {
+						if (e.type === "touchstart") {
+							$(this).data("pswpDisabled", false);
+						} else if (e.type === "touchmove") {
+							$(this).data("pswpDisabled", true);
+						}
+						if ((e.type === "click" || e.type === "touchend") && !$(this).data("pswpDisabled")) {
+							if ($(this).data("clicked")) { return; }
+							$(this).data("clicked", true);
+							var img = new Image();
+							img.onload = function() {
+								var lightBox = new window.PhotoSwipeLightbox({
+									appendToEl: $('.wb_pswp').get(0),
+									bgOpacity: 1,
+									dataSource: [{
+										src: this.src,
+										width: this.width,
+										height: this.height,
+										msrc: this.src
+									}],
+									pswpModule: window.PhotoSwipe,
+									index: 0,
+								});
+								lightBox.init();
+								lightBox.loadAndOpen(0);
+								$("#a19b4186afbe006e9b67c1479c76deb8").data("clicked", false);
+							};
+							img.src = "gallery\/\u043b\u043e\u0433\u043e\u0437\u043d\u0430\u043a \u0431\u0435\u043b\u044b\u0438 1.svg";
+						}
+					});
+				</script><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="605" height="388"><image xlink:href="gallery/логознак белыи 1.svg?ts=1778617652?ts=1778617652" x="-111.07438016529%" y="-104.38144329897%" width="317.35537190083%" height="304.63917525773%" preserveAspectRatio="none"></image></svg></div></div></div></div></div></div></div><div id="a19b417e40a60ab6db0d57dffac46e13" class="wb_element wb-elm-orient-horizontal" data-plugin="Line"><div class="wb-elm-line"></div></div><div id="a19b417e40a615736372f7448f9a840d" class="wb_element wb-layout-element" data-plugin="LayoutElement"><div class="wb_content wb-layout-horizontal"><div id="a19b417e40a61645995fb55a8e4b557b" class="wb_element wb_text_element" data-plugin="TextArea" style=" line-height: normal;"><p class="wb-stl-custom28"><span style="color:#ffffff;">© <u>Данный сайт создан "Студией web<span style="background-color: rgba(0, 0, 0, 0);">-разработки и системной интеграции</span> ООО "А-СЕРВЕРС"</u></span></p>
+</div></div></div></div></div></div></div></div></div><script type="text/javascript">$(function() { wb_require(["store/js/StoreCartElement"], function(app) {});})</script>
+<div class="wb_pswp" tabindex="-1" role="dialog" aria-hidden="true">
+</div>
+</div>
+
+<div class="modal cookie-policy-modal fade" role="dialog"><div class="modal-dialog modal-md" role="document"><form id="customCookiesForm" class="modal-content form-horizontal"><div class="modal-header"><button class="close" data-dismiss="modal"><i class="ti ti-x wb-close-icon"></i></button><h4></h4></div><div class="modal-body" style="max-height: 80vh; overflow: auto;"><div data-cookies="gtag:ad_storage" class="checkbox material-switch"><input id="cookiegtag:ad_storage" type="checkbox" value="1" checked="checked" name="gtag:ad_storage"><label for="cookiegtag:ad_storage"></label><div class="text-left material-switch-label"><div style="display: inline-block; text-align: left;"><b>Google Ad Storage</b><p class="small">Разрешает сохранять данные, например файлы cookie (сайты) или идентификаторы устройств (приложения), связанные с рекламой.</p></div></div></div><div data-cookies="gtag:ad_user_data" class="checkbox material-switch"><input id="cookiegtag:ad_user_data" type="checkbox" value="1" checked="checked" name="gtag:ad_user_data"><label for="cookiegtag:ad_user_data"></label><div class="text-left material-switch-label"><div style="display: inline-block; text-align: left;"><b>Пользовательские данные Google</b><p class="small">Устанавливает статус согласия на отправку в Google пользовательских данных, связанных с онлайн-рекламой.</p></div></div></div><div data-cookies="gtag:ad_personalization" class="checkbox material-switch"><input id="cookiegtag:ad_personalization" type="checkbox" value="1" checked="checked" name="gtag:ad_personalization"><label for="cookiegtag:ad_personalization"></label><div class="text-left material-switch-label"><div style="display: inline-block; text-align: left;"><b>Google Personalization</b><p class="small">Установить статус согласия на персонализированную рекламу.</p></div></div></div><div data-cookies="gtag:analytics_storage" class="checkbox material-switch"><input id="cookiegtag:analytics_storage" type="checkbox" value="1" checked="checked" name="gtag:analytics_storage"><label for="cookiegtag:analytics_storage"></label><div class="text-left material-switch-label"><div style="display: inline-block; text-align: left;"><b>Google Analytics Storage</b><p class="small">Разрешает сохранять данные, например файлы cookie (сайты) или идентификаторы устройств (приложения), связанные с аналитикой, такие как длительность посещения.</p></div></div></div></div><div class="modal-footer"><button type="submit" class="btn btn-primary">Согласен</button></div></form></div></div><div class="wb_cookie_policy" style="background-color: rgba(0, 0, 0, 0.66); min-height: 0%;"><div class="policy-message" style="color: rgb(255, 255, 255); font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><p>Продалжая пользоваться сайтом вы предоставляете согласие на обработку ваших персональных данных с помощью сервисов веб-аналитики</p>
+</div><div class="policy-button"><button type="button" style="background-color: rgb(204, 204, 204); color: rgb(255, 255, 255); font-family: Arial, Helvetica, sans-serif; font-size: 14px; margin-right: 5px; margin-left: 5px;">Отклонить</button><button type="button" style="background-color: rgb(92, 184, 92); color: rgb(255, 255, 255); font-family: Arial, Helvetica, sans-serif; font-size: 14px; margin-right: 5px; margin-left: 5px;">Согласен</button></div></div></body></html>
