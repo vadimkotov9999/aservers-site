@@ -67,3 +67,23 @@ p.wb-stl-normal {
   cursor: pointer !important;
 }
 .wb_cookie_policy .policy-button button:hover { filter: brightness(.92); }
+/* === v6: меню — постоянные деликатные плашки у всех пунктов === */
+
+#a18b6fc52ddc1bf0be35083f6e3d4c90 ul.hmenu li a,
+#a18fb09f668b007b8fef60fc26ffbc77 ul.hmenu li a {
+  background-color: rgba(0, 0, 0, .05) !important;
+  border-radius: 6px !important;
+  transition: background-color .25s ease, color .25s ease !important;
+}
+
+/* ВАРИАНТ Б — если хотите, чтобы «Главное» не выделялось чёрным
+   и выглядело как все остальные пункты. Раскомментируйте
+   (уберите строки /* и */ вокруг блока):
+
+#a18b6fc52ddc1bf0be35083f6e3d4c90 ul.hmenu li.active a,
+#a18fb09f668b007b8fef60fc26ffbc77 ul.hmenu li.active a {
+  background-color: rgba(0, 0, 0, .05) !important;
+  color: #1b1b1b !important;
+}
+*/
+
