@@ -150,5 +150,27 @@ p.wb-stl-custom12 {
   left: 22% !important;
   right: 22% !important;
 }
+/* === МЕНЮ v4: снятие подчёркиваний на всех уровнях,
+   ховер родной чёрный — НЕ ТРОГАЕМ === */
+
+#a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li,
+#a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li a,
+#a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li a span,
+#a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li::before,
+#a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li::after,
+#a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li a::before {
+  border-bottom: none !important;
+  border-top: none !important;
+  text-decoration: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Линию-анимацию из v3 при наведении убираем —
+   с чёрной плашкой она лишняя */
+#a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li a::after {
+  content: none !important;
+}
+
 
 
