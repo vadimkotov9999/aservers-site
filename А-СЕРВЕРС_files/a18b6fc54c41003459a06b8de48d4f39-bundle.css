@@ -171,6 +171,64 @@ p.wb-stl-custom12 {
 #a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li a::after {
   content: none !important;
 }
+/* === v5: ховер только чёрный, шрифт, блоки === */
+
+/* 1. Ховер меню: перекрываем наш серый чистым чёрным.
+    Это правило стоит позже всех, поэтому серое больше не сработает */
+#a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li a:hover {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* 2. Шрифт: плавный рендер и аккуратная разрядка.
+    Семейство и размеры не меняем */
+body, #wb_root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Пункты меню: чуть раздвинуты буквы — читается легче */
+#a18bc4f32a510075511af1c588d72814 .wb-menu ul.hmenu li a {
+  letter-spacing: .4px !important;
+}
+
+/* Главный заголовок: благородная разрядка */
+h1.wb-stl-heading1 {
+  letter-spacing: 1px !important;
+}
+
+/* Заголовки секций */
+.wb-stl-heading3 {
+  letter-spacing: .5px !important;
+}
+
+/* Абзацы: лёгкая разрядка, чтобы текст не слипался */
+p.wb-stl-custom12,
+p.wb-stl-normal {
+  letter-spacing: .2px !important;
+}
+
+/* 3. Блоки: деликатная окантовка.
+    Тонкая светло-серая рамка со скруглением — блоки
+    мягко «собираются», страница не рассыпается пятнами */
+#wb_main_a18b6fc54c41003459a06b8de48d4f39 .wb_text_element,
+#wb_main_a18b6fc54c41003459a06b8de48d4f39 .wb_element_picture {
+  border-radius: 10px !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .05) !important;
+  transition: box-shadow .3s ease !important;
+}
+
+/* ВАРИАНТ Б — карточки: залить блоки светло-серым фоном.
+    Раскомментируйте, если окантовка покажется слабой:
+
+#wb_main_a18b6fc54c41003459a06b8de48d4f39 .wb_text_element {
+  background-color: rgba(0, 0, 0, .03) !important;
+}
+
+   ВАРИАНТ В — только у фото рамка, тексту ничего не давать
+   (удалите .wb_text_element из селектора варианта выше) */
+
 
 
 
