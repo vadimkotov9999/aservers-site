@@ -78,3 +78,38 @@ p.wb-stl-custom12 {
 }
 
    ------------------------------------------------------------- */
+/* ============================================================
+   МЕНЮ: убираем подчёркивания, добавляем анимированную линию
+   ============================================================ */
+
+/* Снимаем постоянные подчёркивания (и у ссылки, и у пункта) */
+.wb-menu ul.hmenu li a,
+.wb-menu ul.hmenu li {
+  border-bottom: none !important;
+  text-decoration: none !important;
+}
+
+/* Готовим место под линию при наведении */
+.wb-menu ul.hmenu li a {
+  position: relative !important;
+}
+
+/* Тонкая линия: в покое сжата в точку, при наведении
+   плавно растягивается от центра */
+.wb-menu ul.hmenu li a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+  opacity: .55;
+  transition: left .25s ease, right .25s ease !important;
+}
+.wb-menu ul.hmenu li a:hover::after {
+  left: 22%;
+  right: 22%;
+}
+
