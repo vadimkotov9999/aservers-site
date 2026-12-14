@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>А-СЕРВЕРС — системная интеграция, серверное оборудование и отечественное ПО</title>
+<meta name="description" content="Системная интеграция и ИТ для корпоративного сегмента: серверы и сетевое оборудование из реестра Минпромторга, Astra Linux, Kaspersky, 1С, Битрикс24, разработка ПО, гарантия NBD. Работаем по 44-ФЗ и 223-ФЗ.">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+:root { --as-orange: #e07a1f; --as-emerald: #0f5132; --as-emerald-dark: #0b3a24; }
+/* ===== ШАПКА ===== */
+.as-header { position: sticky; top: 0; z-index: 1000; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.as-header-in { max-width: 1180px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.as-logo img { height: 76px; width: auto; display: block; flex: 0 0 auto; }
+.as-nav { margin-left: auto; }
+.as-menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 16px; list-style: none; margin: 0; padding: 0; }
+.as-menu > li { position: relative; }
+.as-menu a { display: block; padding: 8px 13px; border-radius: 10px; text-decoration: none; color: #222; font-size: 14.5px; white-space: nowrap; transition: background .2s, color .2s; }
+.as-menu a:hover { background: #fdf3e7; color: #b85c10; }
+.as-menu a.as-active { background: #1b1b1b; color: #fff; }
+.as-sub { position: absolute; top: 100%; left: 0; min-width: 220px; background: #fff; border: 1px solid #e3e3e3; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); list-style: none; margin: 6px 0 0; padding: 6px; display: none; z-index: 1100; }
+.as-menu li:hover > .as-sub { display: block; }
+.as-sub a { padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+.as-burger { display: none; margin-left: auto; background: none; border: none; cursor: pointer; padding: 8px; }
+.as-burger span { display: block; width: 26px; height: 3px; background: #1b1b1b; margin: 5px 0; border-radius: 2px; }
+@media (max-width: 960px) {
+  .as-header-in { gap: 20px; }
+  .as-logo img { height: 60px; width: auto; }
+  .as-burger { display: block; }
+  .as-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .as-nav.as-open { display: block; }
+  .as-menu { flex-direction: column; align-items: stretch; padding: 10px 16px; }
+  .as-sub { position: static; box-shadow: none; border: none; display: block; margin: 0 0 0 14px; }
+}
+/* ===== БЛОКИ ===== */
+.as-row { display: flex; gap: 36px; align-items: center; }
+.as-row > .as-text { flex: 1 1 58%; min-width: 0; }
+.as-row > .as-media { flex: 0 1 40%; display: flex; flex-direction: column; align-items: center; }
+.as-media img { width: 100%; border-radius: 12px; }
+.as-list { margin: 10px 0 0 20px; }
+.as-list li { margin-bottom: 8px; }
+@media (max-width: 820px) {
+  .as-row { flex-direction: column; }
+  .as-row > .as-media { width: 100%; }
+}
+/* Заголовки блоков — в изумрудном стиле */
+.as-text h2, .as-block-title { color: var(--as-emerald); font-size: 26px; margin: 0 0 14px; }
+/* Ссылки: оранжевые постоянно, без подчёркивания */
+.as-link { color: var(--as-orange); text-decoration: none; font-weight: 600; transition: color .2s; }
+.as-link:hover { color: #b85c10; }
+.as-card-media { background: #fff; border: 1px solid #ececec; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.07); padding: 18px; width: 100%; display: flex; align-items: center; justify-content: center; }
+.as-card-media img { max-width: 100%; height: auto; border-radius: 8px; }
+.as-more { margin-top: 16px; }
+/* ===== ФОРМА ЗАЯВКИ ===== */
+.as-leadform-card { background: #fff; border: 1px solid #e6e6e6; border-radius: 14px; padding: 34px 36px; box-shadow: 0 4px 18px rgba(0,0,0,.06); }
+.as-leadform-card h2 { margin: 0 0 6px; font-size: 26px; color: var(--as-emerald); }
+.as-leadform-sub { margin: 0 0 20px; color: #555; font-size: 16px; }
+.as-leadform-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+.as-leadform-grid input { flex: 1 1 260px; padding: 12px 14px; border: 1px solid #cfcfcf; border-radius: 8px; font-family: inherit; font-size: 15px; }
+.as-leadform-card textarea { width: 100%; box-sizing: border-box; margin-top: 14px; padding: 12px 14px; border: 1px solid #cfcfcf; border-radius: 8px; font-family: inherit; font-size: 15px; resize: vertical; }
+.as-leadform-card input:focus, .as-leadform-card textarea:focus { outline: 2px solid var(--as-emerald); }
+.as-leadform-btn { margin-top: 16px; padding: 12px 28px; border: none; border-radius: 10px; background: var(--as-emerald); color: #fff; font-family: inherit; font-size: 16px; cursor: pointer; transition: filter .25s; }
+.as-leadform-btn:hover { filter: brightness(1.15); }
+.as-leadform-ok { display: none; margin-top: 14px; color: var(--as-emerald); font-size: 15px; font-weight: 600; }
+.as-leadform-contacts { margin-top: 14px; font-size: 15px; color: #444; }
+/* ===== ПОДВАЛ ===== */
+.as-footer { background: #1b1b1b; color: #f2f2f2; padding: 0; margin-top: 50px; }
+.as-footer-strip { height: 5px; background: linear-gradient(90deg, var(--as-emerald) 0%, var(--as-emerald-dark) 100%); }
+.as-footer-in { max-width: 1180px; margin: 0 auto; padding: 38px 32px 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+.as-footer h3 { margin: 0 0 12px; font-size: 20px; color: #fff; }
+.as-footer p { margin: 4px 0; font-size: 15px; line-height: 1.6; }
+.as-footer a { color: #f2f2f2; text-decoration: none; }
+.as-footer a:hover { color: var(--as-orange); }
+.as-footer-links { list-style: none; margin: 0; padding: 0; }
+.as-footer-links li { margin: 0 0 10px; }
+.as-footer-links a { font-size: 15px; }
+.as-footer-logo { height: 150px; width: auto; border-radius: 6px; align-self: center; }
+.as-footer-copy { max-width: 1180px; margin: 0 auto; padding: 14px 20px 24px; text-align: center; font-size: 13px; color: #9a9a9a; }
+@media (max-width: 820px) {
+  .as-footer-in { flex-direction: column; }
+  .as-footer-logo { height: 110px; align-self: center; }
+}
+/* ===== COOKIE-БАННЕР ===== */
+.as-cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 760px; margin: 0 auto; background: #1b1b1b; color: #eee; padding: 14px 18px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.3); z-index: 2000; }
+.as-cookie p { margin: 0 0 10px; font-size: 13px; }
+.as-cookie-btns { display: flex; gap: 10px; }
+.as-cookie-btns button { padding: 8px 18px; border-radius: 8px; border: none; cursor: pointer; font-family: inherit; font-size: 14px; }
+.as-btn-grey { background: #3a3a3a; color: #eee; }
+.as-btn-green { background: var(--as-emerald); color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="as-header">
+  <div class="as-header-in">
+    <a href="index.html" class="as-logo"><img src="images/logo.jpg" alt="А-СЕРВЕРС"></a>
+    <button class="as-burger" id="asBurger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <nav class="as-nav" id="asNav">
+      <ul class="as-menu">
+        <li><a href="index.html" class="as-active">Главное</a></li>
+        <li>
+          <a href="projects.html">Наши проекты</a>
+          <ul class="as-sub">
+            <li><a href="russian-solutions.html">Российские решения</a></li>
+          </ul>
+        </li>
+        <li><a href="partners.html">Наши партнёры</a></li>
+        <li><a href="sys-integration.html">Системная интеграция</a></li>
+        <li><a href="contract.html">Контрактное производство</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+        <li><a href="support.html">Техническая поддержка</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<main class="main">
+
+  <!-- Главный блок -->
+  <section class="block hero">
+    <div class="hero-text">
+      <h1>А-СЕРВЕРС</h1>
+      <p class="lead">Информационные Технологии</p>
+      <ul class="t-list">
+        <li>Проектные работы в сфере информационных технологий корпоративного сегмента</li>
+        <li>Поставки программного обеспечения, включая настройку и интеграцию в инфраструктуру Заказчика</li>
+        <li>Контрактное производство, поставки и техническая поддержка коммуникационного оборудования</li>
+      </ul>
+    </div>
+    <div class="hero-img">
+      <img src="images/servers.webp" alt="Серверное оборудование А-СЕРВЕРС">
+    </div>
+  </section>
+
+  <!-- Деятельность в сфере системной интеграции -->
+  <section class="block as-row" id="integration">
+    <div class="as-media">
+      <img src="images/integration-tablet.jpg" alt="Корпоративная информационная система на планшете — решения А-СЕРВЕРС">
+    </div>
+    <div class="as-text">
+      <h2>Деятельность в сфере системной интеграции</h2>
+      <p>ООО «А-СЕРВЕРС» работает в сфере системной интеграции и информационных технологий: поставляем и поддерживаем отечественное программное обеспечение и оборудование корпоративного сегмента.</p>
+      <p>Мы — активные участники импортозамещения и официальные партнёры российских производителей из реестра Минпромторга: Рикор, Элтекс. Выполняем планирование и проектирование компьютерных систем на базе отечественного оборудования.</p>
+      <p>А-СЕРВЕРС — официальный дилер и технологический партнёр разработчиков Astra Linux и «Касперский». Это ПО мы применяем при подготовке компьютерных систем к эксплуатации и в области защиты информации, а также <a class="as-link" href="https://www.1c.ru" target="_blank" rel="noopener">1С</a> (создание и использование баз данных и информационных ресурсов) и <a class="as-link" href="https://www.bitrix24.ru" target="_blank" rel="noopener">Битрикс24</a> (разработка web-порталов).</p>
+      <p>Кроме того, мы разрабатываем программное обеспечение, в том числе для автоматизации бизнес-процессов, и производим коммуникационную аппаратуру и компоненты высокого качества под собственной торговой маркой. Поставляем оборудование из реестра Минпромторга, работаем по 44-ФЗ и 223-ФЗ.</p>
+      <p class="as-more"><a class="as-link" href="sys-integration.html">Подробнее о системной интеграции →</a></p>
+    </div>
+  </section>
+
+  <!-- Наши партнёры -->
+  <section class="block as-row" id="partners">
+    <div class="as-media">
+      <div class="as-card-media">
+        <img src="images/5fb512a2be85608dfd22912ea5934944_500x158_fit.png" alt="1С — сервисный партнёр А-СЕРВЕРС">
+      </div>
+    </div>
+    <div class="as-text">
+      <h2>Наши партнёры</h2>
+      <p>Мы работаем в тесной связке с ведущими вендорами рынка. А-СЕРВЕРС — официальный дилер и технологический партнёр разработчиков Astra Linux и «Касперский», партнёр компаний <a class="as-link" href="https://www.1c.ru" target="_blank" rel="noopener">1С</a> и <a class="as-link" href="https://www.bitrix24.ru" target="_blank" rel="noopener">Битрикс24</a>, а также официальный партнёр российских производителей серверного и сетевого оборудования из реестра Минпромторга — Рикор и Элтекс.</p>
+      <p>Статусы партнёра — это не формальность: напрямую доступ к производителям даёт нашим клиентам специальные цены, приоритетную техническую поддержку и гарантийное обслуживание без посредников.</p>
+      <p class="as-more"><a class="as-link" href="partners.html">Все наши партнёры →</a></p>
+    </div>
+  </section>
+
+  <!-- Системная интеграция -->
+  <section class="block as-row" id="tech">
+    <div class="as-media">
+      <img src="images/tech-stack.webp" alt="Технологический стек А-СЕРВЕРС: Java, C++, C#, Python, JavaScript">
+    </div>
+    <div class="as-text">
+      <h2>Системная интеграция</h2>
+      <p>Мы берём на себя полный цикл: обследование инфраструктуры, проектирование решения, поставку оборудования и ПО, внедрение и последующую поддержку. Заказчик получает готовую работающую систему, а не набор разрозненных компонентов.</p>
+      <p>В своей работе мы делаем акцент на информационной безопасности и импортозамещении: все наши решения могут быть полностью построены на отечественном технологическом стеке. Разрабатываем ПО на Java, C++, C#, Python и JavaScript — от автоматизации бизнес-процессов до корпоративных порталов.</p>
+      <p class="as-more"><a class="as-link" href="sys-integration.html">Перейти в системную интеграцию →</a></p>
+    </div>
+  </section>
+
+  <!-- Инфраструктура для ИИ-Решений -->
+  <section class="block as-row" id="ai">
+    <div class="as-media">
+      <img src="images/ai-monitor.jpg" alt="Вычислительная инфраструктура для ИИ-решений — А-СЕРВЕРС">
+    </div>
+    <div class="as-text">
+      <h2>Инфраструктура для ИИ-Решений</h2>
+      <p>Мы разрабатываем ИТ-решения на основе искусственного интеллекта и передаём их заказчику как готовый продукт: с расчётом нагрузок, подбором конфигурации CPU/GPU, поставкой и интеграцией оборудования, полным комплектом технической документации и гарантией.</p>
+      <p>Как интеграторы мы ведём проект от идеи до сдачи в эксплуатацию — а в разделе «Контрактное производство» представлен каталог решений и оборудования, которые можно заказать напрямую.</p>
+      <p class="as-more"><a class="as-link" href="contract.html">Как мы создаём ИТ-решения →</a> &nbsp; <a class="as-link" href="contract.html#catalog">Перейти в каталог →</a></p>
+    </div>
+  </section>
+
+  <!-- ОБЩАЯ СЕКЦИЯ ЗАЯВКИ -->
+  <section class="block" id="lead">
+    <div class="as-leadform-card">
+      <h2>Опишите задачу — вернёмся с решением и расчётом в течение рабочего дня</h2>
+      <p class="as-leadform-sub">Оставьте заявку — консультация бесплатна.</p>
+      <form id="asLeadForm">
+        <div class="as-leadform-grid">
+          <input type="text" name="name" placeholder="Имя или организация" required>
+          <input type="text" name="contact" placeholder="Телефон или e-mail" required>
+        </div>
+        <textarea name="task" rows="4" placeholder="Суть задачи" required></textarea>
+        <button type="submit" class="as-leadform-btn">Получить консультацию</button>
+        <p class="as-leadform-ok" id="asLeadOk">Спасибо! Заявка отправлена — вернёмся с решением в течение рабочего дня. Срочный вопрос — <a class="as-link" href="support.html">Техническая поддержка</a> или <a class="as-link" href="contacts.html">Контакты</a>.</p>
+        <p class="as-leadform-contacts">Нужна помощь сразу — <a class="as-link" href="support.html">Техническая поддержка</a> или <a class="as-link" href="contacts.html">Контакты</a>.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="as-footer">
+  <div class="as-footer-strip"></div>
+  <div class="as-footer-in">
+    <div>
+      <h3>Контакты</h3>
+      <p>Адрес: Москва, ул. Кирпичная 6, 105118</p>
+      <p>ИНН/КПП: 9709088001/770901001</p>
+      <p>Тел.: <a href="tel:+78007004288">+7 800 700 42 88</a></p>
+      <p>Эл. почта: <a href="mailto:manager@a-servers.ru">manager@a-servers.ru</a></p>
+    </div>
+    <div>
+      <ul class="as-footer-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="support.html">Техническая поддержка</a></li>
+        <li><a href="contract.html#catalog">Каталог (производство)</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </div>
+    <img src="images/logo-footer.png" alt="А-СЕРВЕРС" class="as-footer-logo">
+  </div>
+  <div class="as-footer-copy">© Данный сайт создан «Студией web-разработки и системной интеграции ООО "А-СЕРВЕРС"»</div>
+</footer>
+
+<!-- COOKIE-БАННЕР -->
+<div class="as-cookie" id="asCookie">
+  <p>Продолжая пользоваться сайтом, вы предоставляете согласие на обработку ваших персональных данных с помощью сервисов веб-аналитики</p>
+  <div class="as-cookie-btns">
+    <button class="as-btn-grey" type="button" id="asCookieReject">Отклонить</button>
+    <button class="as-btn-green" type="button" id="asCookieAgree">Согласен</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+/* Бургер-меню */
+document.getElementById('asBurger').addEventListener('click', function () {
+  document.getElementById('asNav').classList.toggle('as-open');
+});
+/* Форма заявки */
+document.getElementById('asLeadForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('asLeadOk').style.display = 'block';
+  this.reset();
+});
+/* Cookie-баннер: работает независимо от script.js.
+   Запоминаем выбор в localStorage и убираем баннер со страницы. */
+(function () {
+  var banner = document.getElementById('asCookie');
+  if (!banner) return;
+  try {
+    if (localStorage.getItem('as-cookie-consent')) { banner.style.display = 'none'; return; }
+  } catch (e) {}
+  function choice(v) {
+    try { localStorage.setItem('as-cookie-consent', v); } catch (e) {}
+    banner.style.display = 'none';
+  }
+  document.getElementById('asCookieAgree').addEventListener('click', function () { choice('agree'); });
+  document.getElementById('asCookieReject').addEventListener('click', function () { choice('reject'); });
+})();
+</script>
+</body>
+</html>
