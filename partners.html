@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наши партнёры — А-СЕРВЕРС: официальные партнёрства 1С, Касперский, Битрикс24, Astra Linux</title>
+<meta name="description" content="ООО «А-СЕРВЕРС» — франчайзи 1С, официальный партнёр Касперского, Битрикс24, Группы Астра (Astra Linux), Орион Софт, Macroscop. Поставки ПО и оборудования из Реестра Минпромторга, помощь в закупках по 44-ФЗ и 223-ФЗ.">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+:root { --as-emerald: #0f5132; --as-orange: #e8722a; }
+/* ===== ШАПКА: самодостаточная, липкая ===== */
+* { box-sizing: border-box; }
+.as-header { position: sticky; top: 0; z-index: 1000; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.as-header-in { max-width: 1180px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.as-logo img { height: 76px; width: auto; display: block; flex: 0 0 auto; }
+.as-nav { margin-left: auto; }
+.as-menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 16px; list-style: none; margin: 0; padding: 0; }
+.as-menu > li { position: relative; }
+.as-menu a { display: block; padding: 8px 13px; border-radius: 10px; text-decoration: none; color: #222; font-size: 14.5px; white-space: nowrap; transition: background .2s, color .2s; }
+.as-menu a:hover { background: #fdf2e7; box-shadow: inset 0 -3px 0 var(--as-orange); }
+.as-menu a.as-active { background: #1b1b1b; color: #fff; }
+.as-sub { position: absolute; top: 100%; left: 0; min-width: 220px; background: #fff; border: 1px solid #e3e3e3; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); list-style: none; margin: 6px 0 0; padding: 6px; display: none; z-index: 60; }
+.as-menu li:hover > .as-sub { display: block; }
+.as-sub a { padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+.as-sub a:hover { box-shadow: none; }
+.as-burger { display: none; margin-left: auto; background: none; border: none; cursor: pointer; padding: 8px; }
+.as-burger span { display: block; width: 26px; height: 3px; background: #1b1b1b; margin: 5px 0; border-radius: 2px; }
+@media (max-width: 960px) {
+  .as-header-in { gap: 20px; }
+  .as-logo img { height: 60px; width: auto; }
+  .as-burger { display: block; }
+  .as-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .as-nav.as-open { display: block; }
+  .as-menu { flex-direction: column; align-items: stretch; padding: 10px 16px; }
+  .as-sub { position: static; box-shadow: none; border: none; display: block; margin: 0 0 0 14px; }
+}
+/* ===== БЛОК ПАРТНЁРОВ ===== */
+.pt-wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+.pt-intro { margin: 30px 0 0; }
+.pt-title { font-size: 30px; margin: 0 0 12px; }
+.pt-lead { color: #444; font-size: 17px; margin: 0 0 24px; }
+.pt-lead a { color: var(--as-orange); text-decoration: none; }
+.pt-lead a:hover { filter: brightness(1.1); }
+.pt-services { background: #fff; border: 1px solid #ececec; border-radius: 14px; padding: 28px 32px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+.pt-services h2 { font-size: 24px; margin: 0 0 14px; }
+.pt-services ul { margin: 0 0 20px 20px; padding: 0; }
+.pt-services li { margin-bottom: 8px; font-size: 16px; }
+.pt-btn { display: inline-block; background: var(--as-emerald); color: #fff; text-decoration: none; padding: 12px 26px; border-radius: 10px; font-size: 16px; transition: filter .25s; }
+.pt-btn:hover { filter: brightness(1.1); }
+.pt-banner { margin-top: 26px; }
+.pt-banner-in { position: relative; border-radius: 16px; overflow: hidden; min-height: 280px; display: flex; align-items: center; background: #0b1a12 url('images/9585242af33811f1bf4516090df6030c_1.jfif') center/cover; }
+.pt-banner-in::before { content: ''; position: absolute; inset: 0; background: rgba(8, 22, 14, .55); }
+.pt-banner-text { position: relative; z-index: 1; color: #fff; text-align: center; padding: 44px 24px; width: 100%; }
+.pt-banner-text h2 { font-size: 30px; margin: 0 0 10px; }
+.pt-banner-text p { margin: 0; font-size: 17px; opacity: .93; }
+.pt-section { padding: 34px 0 40px; }
+.pt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 24px; }
+.pt-card { background: #fff; border: 1px solid #ececec; border-radius: 14px; padding: 26px 22px; box-shadow: 0 2px 10px rgba(0,0,0,.05); transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column; }
+.pt-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(0,0,0,.10); }
+.pt-logo { height: 80px; width: 100%; object-fit: contain; display: block; margin: 0 auto 16px; }
+.pt-card h3 { font-size: 18px; margin: 0 0 8px; }
+.pt-card p { margin: 0; font-size: 14.5px; color: #555; line-height: 1.55; }
+@media (max-width: 980px) { .pt-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .pt-grid { grid-template-columns: 1fr; } }
+/* ===== ПОДВАЛ: тёмный, изумрудная полоса, быстрые ссылки, выравнивание по верху ===== */
+.as-footer { background: #1b1b1b; color: #f2f2f2; border-top: 6px solid var(--as-emerald); padding: 38px 32px 18px; }
+.as-footer-in { max-width: 1180px; margin: 0 auto; display: flex; align-items: flex-start; gap: 48px; flex-wrap: wrap; }
+.as-footer-col { flex: 1 1 300px; min-width: 240px; }
+.as-footer h3 { margin: 0 0 12px; font-size: 20px; }
+.as-footer p { margin: 4px 0; font-size: 15px; line-height: 1.6; }
+.as-footer a { color: #f2f2f2; text-decoration: none; }
+.as-footer a:hover { color: var(--as-orange); }
+.as-footer-links { flex: 0 1 auto; min-width: 200px; list-style: none; margin: 2px 0 0; padding: 0; }
+.as-footer-links li { margin: 0 0 10px; font-size: 15px; line-height: 1.6; }
+.as-footer-logo { height: 150px; width: auto; border-radius: 6px; align-self: center; margin-left: auto; }
+.as-footer-copy { max-width: 1180px; margin: 26px auto 0; text-align: center; font-size: 13px; color: #9a9a9a; }
+@media (max-width: 820px) {
+  .as-footer-in { flex-direction: column; gap: 20px; }
+  .as-footer-logo { height: 110px; align-self: flex-start; margin-left: 0; }
+}
+/* ===== COOKIE-БАННЕР ===== */
+.as-cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 760px; margin: 0 auto; background: #1b1b1b; color: #eee; padding: 14px 18px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.3); z-index: 2000; }
+.as-cookie p { margin: 0 0 10px; font-size: 13px; }
+.as-cookie-btns { display: flex; gap: 10px; }
+.as-cookie-btns button { padding: 8px 18px; border-radius: 8px; border: none; cursor: pointer; font-family: inherit; font-size: 14px; }
+.as-btn-grey { background: #3a3a3a; color: #eee; }
+.as-btn-green { background: var(--as-emerald); color: #fff; }
+</style>
+</head>
+<body>
+
+<header class="as-header">
+  <div class="as-header-in">
+    <a href="index.html" class="as-logo"><img src="images/logo.jpg" alt="А-СЕРВЕРС"></a>
+    <button class="as-burger" id="asBurger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <nav class="as-nav" id="asNav">
+      <ul class="as-menu">
+        <li><a href="index.html">Главное</a></li>
+        <li>
+          <a href="projects.html">Наши проекты</a>
+          <ul class="as-sub">
+            <li><a href="russian-solutions.html">Российские решения</a></li>
+          </ul>
+        </li>
+        <li><a href="partners.html" class="as-active">Наши партнёры</a></li>
+        <li><a href="sys-integration.html">Системная интеграция</a></li>
+        <li><a href="contract.html">Контрактное производство</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+        <li><a href="support.html">Техническая поддержка</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+  <div class="pt-wrap">
+
+    <div class="pt-intro">
+      <h1 class="pt-title">Наши партнёры</h1>
+      <p class="pt-lead">ООО «А-СЕРВЕРС» — франчайзи <a href="https://www.1c.ru" target="_blank" rel="noopener">1С</a> и официальный партнёр ведущих российских разработчиков программного обеспечения и производителей оборудования из Реестра Минпромторга. Поставляем решения напрямую от вендоров и помогаем клиентам в организации закупок в полном соответствии с 44-ФЗ и 223-ФЗ.</p>
+    </div>
+
+    <div class="pt-banner">
+      <div class="pt-banner-in">
+        <div class="pt-banner-text">
+          <h2>Поставки напрямую от вендоров</h2>
+          <p>Официальные партнёрские статусы, лицензии, документация и поддержка по всей России</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="pt-section">
+      <h2 class="pt-title">Официальные партнёры</h2>
+      <div class="pt-grid">
+      <article class="pt-card">
+        <img class="pt-logo" src="images/5fb512a2be85608dfd22912ea5934944_500x158_fit.png" alt="1С — партнёр А-СЕРВЕРС">
+        <h3>1С</h3>
+        <p>Лидер российского рынка бизнес-ПО: «1С:Бухгалтерия», ERP и CRM-системы, автоматизация учёта и управления предприятием.</p>
+      </article>
+      <article class="pt-card">
+        <img class="pt-logo" src="images/a7398c64aeff66f23a0030cd6bb7b34c_750x220_35x56_819x358_crop.png" alt="Касперский — партнёр А-СЕРВЕРС">
+        <h3>Касперский</h3>
+        <p>Антивирусная защита и комплексные решения по кибербезопасности для бизнеса любого масштаба.</p>
+      </article>
+      <article class="pt-card">
+        <img class="pt-logo" src="images/8fc3dcaf6985f2dd39ad26781004f3aa_1024x262_0x315_1024x1024_crop.jpg" alt="Битрикс24 — партнёр А-СЕРВЕРС">
+        <h3>Битрикс24</h3>
+        <p>CRM-платформа для управления бизнесом: объединяет сотрудников, клиентов и задачи в едином пространстве.</p>
+      </article>
+      <article class="pt-card">
+        <img class="pt-logo" src="images/c70e35f64609bb6d5b75c76661e34c2c_996x316_0x167_996x623_crop.png" alt="Группа Астра — партнёр А-СЕРВЕРС">
+        <h3>Группа Астра</h3>
+        <p>Операционные системы Astra Linux и инфраструктурное ПО для корпоративного сегмента.</p>
+      </article>
+      <article class="pt-card">
+        <img class="pt-logo" src="images/5bece264376b0a1fe0f28e037342e7ff_364x256_fit.png" alt="Орион Софт — партнёр А-СЕРВЕРС">
+        <h3>Орион Софт</h3>
+        <p>Серверные платформы и СХД-решения для Enterprise из Реестра российского ПО.</p>
+      </article>
+      <article class="pt-card">
+        <img class="pt-logo" src="images/fe7ed4828fd3537a682b4eaf34be692b_504x130_fit.png" alt="Принтум — партнёр А-СЕРВЕРС">
+        <h3>Принтум</h3>
+        <p>Управление печатью и МФУ: оптимизация расходов и защита корпоративных документов.</p>
+      </article>
+      <article class="pt-card">
+        <img class="pt-logo" src="images/e7bcdc8cc01fb2e58f5fc352ad6660f0_504x174_fit.png" alt="Принт Эксперт — партнёр А-СЕРВЕРС">
+        <h3>Принт Эксперт</h3>
+        <p>Контроль, управление и безопасность процессов корпоративной печати.</p>
+      </article>
+      <article class="pt-card">
+        <img class="pt-logo" src="images/6841b67ad399e00ef71336bc45a6951e_620x266_0x62_620x328_crop.jpg" alt="Macroscop — партнёр А-СЕРВЕРС">
+        <h3>Macroscop</h3>
+        <p>Интеллектуальное видеонаблюдение на базе IP-камер, совместимое с любыми системами охраны.</p>
+      </article>
+      </div>
+    </section>
+
+    <div class="pt-services">
+      <h2>Наши специалисты оказывают такие услуги:</h2>
+      <ul>
+        <li>Составление технического задания (ТЗ) под задачи заказчика</li>
+        <li>Подбор решения и помощь в закупке требуемого оборудования по 44-ФЗ и 223-ФЗ</li>
+        <li>Полный комплекс работ по инсталляции, пуско-наладке и вводу в эксплуатацию</li>
+      </ul>
+      <a class="pt-btn" href="contacts.html">Составить техническое задание</a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="as-footer">
+  <div class="as-footer-in">
+    <div class="as-footer-col">
+      <h3>Контакты</h3>
+      <p>Адрес: Москва, ул. Кирпичная 6, 105118</p>
+      <p>ИНН/КПП: 9709088001/770901001</p>
+      <p>Тел.: <a href="tel:+78007004288">+7 800 700 42 88</a></p>
+      <p>Эл. почта: <a href="mailto:manager@a-servers.ru">manager@a-servers.ru</a></p>
+    </div>
+    <ul class="as-footer-links">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="support.html">Техническая поддержка</a></li>
+      <li><a href="contract.html#catalog">Каталог (производство)</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+    <img src="images/logo-footer.png" alt="А-СЕРВЕРС" class="as-footer-logo">
+  </div>
+  <div class="as-footer-copy">© Данный сайт создан «Студией web-разработки и системной интеграции ООО "А-СЕРВЕРС"»</div>
+</footer>
+
+<div class="as-cookie" id="asCookie">
+  <p>Продолжая пользоваться сайтом, вы предоставляете согласие на обработку ваших персональных данных с помощью сервисов веб-аналитики</p>
+  <div class="as-cookie-btns">
+    <button class="as-btn-grey" onclick="cookieChoice('reject')">Отклонить</button>
+    <button class="as-btn-green" onclick="cookieChoice('agree')">Согласен</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+/* Бургер-меню */
+document.getElementById('asBurger').addEventListener('click', function () {
+  document.getElementById('asNav').classList.toggle('as-open');
+});
+/* Страховка cookie-баннера, если в script.js нет обработчика */
+if (typeof cookieChoice !== 'function') {
+  window.cookieChoice = function () { document.getElementById('asCookie').style.display = 'none'; };
+}
+</script>
+</body>
+</html>
