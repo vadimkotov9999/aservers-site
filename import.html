@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Импорт — А-СЕРВЕРС</title>
+<meta name="description" content="Импорт ИТ-оборудования и ПО от А-СЕРВЕРС: серверное и сетевое оборудование мировых производителей, совместимые комплектующие, трансиверы и патч-корды собственного бренда.">
+<link rel="icon" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* === Дополнения только для главной. Все классы с приставкой as- — с style.css не пересекаются === */
+
+/* Две колонки: текст + фото */
+.as-row { display: flex; gap: 40px; align-items: flex-start; }
+.as-row .as-text { flex: 1.2; min-width: 0; }
+.as-row .as-img  { flex: 1; min-width: 0; }
+.as-img img { width: 100%; border-radius: 12px; box-shadow: 0 14px 30px rgba(0,0,0,.14); }
+
+/* Баннер Битрикс24 внутри блока «Проекты и компетенции» */
+.as-banner { width: 100%; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+
+/* Телефон в центре своей колонки */
+.as-phone { display: flex; justify-content: center; }
+.as-phone img { max-width: 300px; width: 100%; border-radius: 12px; box-shadow: 0 14px 30px rgba(0,0,0,.14); }
+
+/* Форма захвата */
+.as-form { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.as-form input, .as-form textarea {
+  font-family: inherit; font-size: 15px;
+  padding: 10px 12px; border: 1px solid #cfcfcf; border-radius: 8px;
+}
+.as-form input:focus, .as-form textarea:focus { outline: 2px solid #2e9e44; }
+.as-form button {
+  align-self: flex-start; padding: 10px 22px; border: none; border-radius: 10px;
+  background: #2e9e44; color: #fff; font-family: inherit; font-size: 15px; cursor: pointer;
+  transition: filter .25s;
+}
+.as-form button:hover { filter: brightness(1.1); }
+
+/* Списки в блоках */
+.as-list { margin: 12px 0 0 20px; }
+.as-list li { margin-bottom: 10px; }
+
+/* Мобильная версия */
+@media (max-width: 900px) {
+  .as-row { flex-direction: column; }
+  .as-phone img { max-width: 240px; }
+}
+</style>
+</head>
+<body>
+<!-- ШАПКА: без изменений -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-link"><img src="images/logo.jpg" alt="А-СЕРВЕРС" class="logo"></a>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <ul class="menu"><li><a href="index.html">Главное</a></li><li class="has-sub"><a href="projects.html">Наши проекты</a><ul class="submenu"><a href="russian-solutions.html">Российские решения</a><a class="active" href="import.html">Импорт</a></ul></li><li><a href="partners.html">Наши партнёры</a></li><li><a href="sys-integration.html">Системная интеграция</a></li><li><a href="contract.html">Контрактное производство</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="support.html">Техническая поддержка</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main class="main">
+<h1>Импорт</h1>
+<p class="lead">Поставки импортного оборудования и программного обеспечения ведущих мировых производителей с гарантией и технической поддержкой.</p>
+<section class="block">
+  <h2>Направления поставок</h2>
+  <ul class="t-list">
+    <li>Серверное и сетевое оборудование мировых производителей</li>
+    <li>Совместимое оборудование и комплектующие (CISCO compatible и др.)</li>
+    <li>Трансиверы, патч-корды, активные оптические кабели собственного бренда</li>
+  </ul>
+</section>
+</main>
+
+<!-- ПОДВАЛ: без изменений -->
+<footer class="footer">
+  <div class="footer-inner">
+    <img src="images/logo-white.png" alt="А-СЕРВЕРС" class="footer-logo">
+    <div class="footer-col">
+      <h3 class="footer-title">Контакты</h3>
+      <p>Адрес: Москва, ул. Кирпичная 6, 105118</p>
+      <p>ИНН/КПП: 9709088001/770901001</p>
+      <p>Тел.: <a href="tel:+78007004288">+7 800 700 42 88</a></p>
+      <p>Эл. почта: <a href="mailto:manager@a-servers.ru">manager@a-servers.ru</a></p>
+    </div>
+  </div>
+  <div class="footer-copy">© Данный сайт создан "Студией web-разработки и системной интеграции ООО "А-СЕРВЕРС"</div>
+</footer>
+
+<!-- COOKIE-БАННЕР: без изменений -->
+<div class="cookie" id="cookie">
+  <p>Продалжая пользоваться сайтом вы предоставляете согласие на обработку ваших персональных данных с помощью сервисов веб-аналитики</p>
+  <div class="cookie-btns">
+    <button class="btn btn-grey" onclick="cookieChoice('deny')">Отклонить</button>
+    <button class="btn btn-green" onclick="cookieChoice('allow')">Согласен</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
