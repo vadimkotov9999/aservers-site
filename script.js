@@ -155,3 +155,51 @@ function demoSend(e){
     });
   }
 })();
+
+// ============================================================
+// МОБИЛЬНАЯ ВЕРСИЯ: пересчёт отступа + меню переходов по блокам
+// ============================================================
+
+// Высота отступа под фиксированной шапкой (синхронно со style.css)
+function asPad(){
+  return window.innerWidth <= 960 ? 76 : (window.innerWidth <= 1240 ? 92 : 108);
+}
+
+// Лента чипов «переход по блокам»: строится из заголовков h2 текущей страницы.
+// На телефонах появляется под шапкой, на компьютере не показывается.
+function asBuildChips(){
+  var old = document.getElementById('asChips');
+  if (old) old.remove();
+  document.body.style.paddingTop = asPad() + 'px';
+  if (window.innerWidth > 960) return;
+  var main = document.querySelector('.main');
+  if (!main) return;
+  var heads = main.querySelectorAll('h2');
+  if (!heads.length) return;
+  var bar = document.createElement('div');
+  bar.className = 'as-chips';
+  bar.id = 'asChips';
+  var list = Array.prototype.slice.call(heads);
+  list.forEach(function(h, i){
+    if (!h.id) h.id = 'as-blk-' + i;
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var chips = bar.querySelectorAll('a');
+      for (var k = 0; k < chips.length; k++) chips[k].classList.remove('as-chip-on');
+      a.classList.add('as-chip-on');
+      var t = document.getElementById(h.id);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    bar.appendChild(a);
+  });
+  document.body.appendChild(bar);
+  // Лента занимает ещё 46px — увеличиваем отступ контента под шапкой
+  document.body.style.paddingTop = (asPad() + 46) + 'px';
+}
+asBuildChips();
+
+// Пересчёт при повороте экрана или изменении окна
+window.addEventListener('resize', asBuildChips);
