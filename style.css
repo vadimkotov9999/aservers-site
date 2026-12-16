@@ -9,11 +9,13 @@ body {
   background: #ffffff;
   color: #111111;
   line-height: 1.5;              /* межстрочка 1,5 у абзацев */
+  overflow-x: clip;              /* режет горизонтальный вылет, не ломая фиксацию шапки */
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 
-/* --- Шапка: логотип слева, меню прижато вправо --- */
+/* --- Шапка (старые правила — оставлены для страниц со старой разметкой;
+       актуальная шапка ниже, в блоке as-header) --- */
 .header {
   background: #ffffff;
   border-bottom: 1px solid #e6e6e6;
@@ -24,10 +26,10 @@ a { color: inherit; }
   display: flex; align-items: center; gap: 30px;
   padding: 12px 20px;
 }
-.logo { height: 72px; width: auto; }        /* крупный логотип, как в оригинале */
-.nav { margin-left: auto; }                 /* блоки шапки сдвинуты вправо */
+.logo { height: 72px; width: auto; }
+.nav { margin-left: auto; }
 
-/* --- Меню --- */
+/* --- Меню (старое) --- */
 .menu {
   display: flex; flex-wrap: wrap; gap: 6px;
   list-style: none; justify-content: flex-end;
@@ -36,21 +38,21 @@ a { color: inherit; }
 .menu a {
   display: block;
   padding: 8px 12px;
-  text-decoration: none;                      /* без подчёркивания, как в оригинале */
+  text-decoration: none;
   font-size: 15px; letter-spacing: 0.5px;
   border-radius: 6px;
   transition: background .25s, color .25s;
 }
-.menu a:hover {                               /* наведение: серый фон, белые буквы */
+.menu a:hover {
   background: #8a8a8a;
   color: #ffffff;
 }
-.menu a.active {                              /* активная страница: чёрный фон */
+.menu a.active {
   background: #111111;
   color: #ffffff;
 }
 
-/* Подменю (Российские решения / Импорт) */
+/* Подменю (старое) */
 .submenu {
   display: none; position: absolute; top: 100%; left: 0;
   min-width: 220px; background: #ffffff;
@@ -59,8 +61,65 @@ a { color: inherit; }
   box-shadow: 0 8px 24px rgba(0,0,0,.12);
 }
 .has-sub:hover .submenu { display: block; }
-.has-sub:hover { z-index: 100; }             /* подменю поверх соседних пунктов меню, а не под ними */
+.has-sub:hover { z-index: 100; }
 .submenu a:hover { background: #8a8a8a; color: #fff; }
+
+/* ============================================================
+   ШАПКА — единый шаблон (вставляется script.js, классы as-)
+   Зафиксирована сверху: fixed и в CSS, и встроенным стилем в script.js.
+   ============================================================ */
+:root { --as-emerald: #0f5132; --as-orange: #e8710a; }
+.as-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+.as-header-in { max-width: 1400px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 24px; }
+@media (min-width: 1500px) { .as-header-in { max-width: none; } }
+.as-logo { display: block; flex: 0 0 auto; max-width: none; }
+.as-logo img { height: 88px; width: auto; max-width: none; display: block; }
+@media (max-width: 1240px) { .as-logo img { height: 72px; } }
+.as-nav { margin-left: auto; min-width: 0; }
+.as-menu { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; row-gap: 4px; column-gap: 10px; list-style: none; margin: 0; padding: 0; }
+.as-menu > li { position: relative; }
+.as-menu a { display: block; padding: 7px 12px; border-radius: 10px; text-decoration: none; color: #222; font-size: 13.5px; white-space: nowrap; transition: background .2s, color .2s; }
+.as-menu a:hover { background: #faf3ec; color: #b4530a; box-shadow: inset 0 -2px 0 var(--as-orange); }
+.as-menu a.as-active { background: #1b1b1b; color: #fff; }
+.as-menu a.as-active:hover { background: #1b1b1b; color: #fff; box-shadow: none; }
+.as-sub {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-top: 6px solid transparent;   /* мостик вместо зазора: hover не рвётся */
+  background-clip: padding-box;        /* фон не заходит в прозрачную полосу */
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  display: none;
+  z-index: 1100;
+}
+.as-menu li:hover > .as-sub { display: block; }
+.as-sub a { padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+.as-burger { display: none; margin-left: auto; background: none; border: none; cursor: pointer; padding: 8px; }
+.as-burger span { display: block; width: 26px; height: 3px; background: #1b1b1b; margin: 5px 0; border-radius: 2px; }
+@media (max-width: 960px) {
+  .as-header-in { gap: 16px; }
+  .as-logo img { height: 56px; }
+  .as-burger { display: block; }
+  .as-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .as-nav.as-open { display: block; }
+  .as-menu { flex-direction: column; align-items: stretch; padding: 10px 16px; }
+  .as-sub { position: static; box-shadow: none; border: none; display: block; margin: 0 0 0 14px; }
+}
 
 /* --- Контент --- */
 .main { max-width: 1200px; margin: 0 auto; padding: 30px 20px 50px; }
@@ -68,7 +127,7 @@ h1, h2 { letter-spacing: 1px; }
 h1 { font-size: 32px; margin-bottom: 14px; }
 h2 { font-size: 24px; margin-bottom: 12px; }
 .block {
-  border: 1px solid #e6e6e6;                  /* тонкая окантовка текстовых блоков */
+  border: 1px solid #e6e6e6;
   border-radius: 10px;
   padding: 24px;
   margin-bottom: 26px;
@@ -92,7 +151,7 @@ h2 { font-size: 24px; margin-bottom: 12px; }
   box-shadow: 0 14px 30px rgba(0,0,0,.18);
   transition: transform .25s;
 }
-.hero-img img:hover { transform: translateY(-6px); }  /* лёгкий подъём при наведении */
+.hero-img img:hover { transform: translateY(-6px); }
 .t-list { margin: 12px 0 0 20px; }
 .t-list li { margin-bottom: 10px; }
 
@@ -118,8 +177,7 @@ h2 { font-size: 24px; margin-bottom: 12px; }
 .card p { font-size: 14px; color: #444; }
 .card .price { font-weight: 700; color: #111; margin-top: 8px; }
 
-/* Ссылки внутри текста страниц подчёркнуты, чтобы их было видно;
-   кнопки (класс btn) остаются без подчёркивания */
+/* Ссылки внутри текста страниц подчёркнуты; кнопки (btn) — нет */
 .main a { text-decoration: underline; }
 .main a.btn { text-decoration: none; }
 
@@ -131,7 +189,7 @@ h2 { font-size: 24px; margin-bottom: 12px; }
   text-decoration: none;
   transition: filter .25s, background .25s;
 }
-.btn-green { background: #2e9e44; color: #fff; }     /* зелёная — акцентная */
+.btn-green { background: #2e9e44; color: #fff; }
 .btn-green:hover { filter: brightness(1.1); }
 .btn-grey { background: #8a8a8a; color: #fff; text-decoration: none; }
 .btn-grey:hover { background: #111; }
@@ -150,55 +208,56 @@ h2 { font-size: 24px; margin-bottom: 12px; }
 .footer-inner {
   max-width: 1200px; margin: 0 auto;
   padding: 40px 20px 20px;
-  display: flex; gap: 40px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  display: flex; gap: 40px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
 }
 .footer-contacts { max-width: 360px; }
 .footer-title { font-size: 20px; margin-bottom: 14px; }
 .footer p { margin-bottom: 8px; font-size: 15px; }
 .footer a { color: inherit; }
 
-/* Центральная колонка: четыре ссылки — просто текст без рамок и подложек.
-   Сам блок стоит по центру подвала, а текст внутри выровнен по левому краю,
-   чтобы строки шли ровной колонкой, как строки контактов слева */
 .footer-nav {
-  width: max-content;                         /* колонка шириной с самую длинную строку */
-  margin: 0 auto;                             /* и стоит по центру подвала */
+  width: max-content;
+  margin: 0 auto;
+  padding-top: 5px;
   display: flex; flex-direction: column;
-  gap: 8px;                                   /* тот же ритм, что у строк контактов */
+  gap: 10px;
 }
 .footer-nav a {
   display: block;
-  text-align: left;                           /* ровная левая вертикаль у всех строк */
+  text-align: left;
   font-size: 15px;
   line-height: 1.5;
   text-decoration: none;
   transition: color .25s;
 }
-.footer-nav a:hover {
-  color: #7fd18f;                             /* наведение — только смена цвета, без сдвигов */
-}
+.footer-nav a:hover { color: #7fd18f; }
 
-/* Логотип-баннер в подвале. Фон у картинки тёмно-серый и отличается от подвала,
-   поэтому: контрастный фильтр сжимает весь серый фон в чистый чёрный,
-   а mix-blend-mode: screen «просвечивает» чёрное цветом подвала.
-   Белый логотип остаётся белым. Прямоугольник другого цвета невозможен. */
 .footer-logo {
-  height: 190px; width: auto;
+  height: 157px; width: auto;
+  margin-top: 5px;
   filter: grayscale(1) contrast(12);
   mix-blend-mode: screen;
 }
 
-/* Зеркальный вариант подвала (Импорт, Российские решения, Контакты):
-   логотип слева, контакты справа */
-.footer-alt .footer-inner { justify-content: space-between; }
+/* В зеркальном подвале (Российские решения): белый логотип —
+   без фильтров (они рвут края) и поменьше размером */
+.footer-alt .footer-logo {
+  height: 100px;
+  width: auto;
+  filter: none;
+  mix-blend-mode: normal;
+  margin-top: 0;
+}
+
+.footer-alt .footer-inner { justify-content: space-between; align-items: center; }
 
 .footer-copy {
   max-width: 1200px; margin: 0 auto;
   padding: 0 20px 22px; font-size: 13px; color: #9aa0a6;
-  text-align: center;                         /* копирайт по центру */
+  text-align: center;
 }
 
-/* --- Cookie-баннер: тёмный скруглённый блок по центру экрана --- */
+/* --- Cookie-баннер --- */
 .cookie {
   position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
   z-index: 100;
@@ -227,7 +286,8 @@ h2 { font-size: 24px; margin-bottom: 12px; }
   .hero { flex-direction: column; }
   .two-col { flex-direction: column; }
   .footer-inner { flex-direction: column; gap: 24px; justify-content: flex-start; }
-  .footer-logo { height: 120px; }             /* на телефоне баннер поменьше, иначе занимает весь экран */
-  .footer-alt .footer-logo { order: -1; }     /* в зеркальном подвале логотип сверху */
+  .footer-nav { padding-top: 0; }
+  .footer-logo { height: 120px; margin-top: 0; }
+  .footer-alt .footer-logo { order: -1; }
   .cookie { flex-direction: column; align-items: flex-start; bottom: 12px; }
 }

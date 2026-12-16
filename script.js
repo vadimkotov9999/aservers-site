@@ -5,21 +5,21 @@
 // Работает при двойном клике по index.html, локальный сервер не нужен.
 // ============================================================
 
-// --- Шапка (вставляется в <div id="site-header">) ---
+// --- Шапка (вставляется в <div id="site-header">). Классы as- — стили в style.css.
+//     Шапка зафиксирована встроенным стилем (fixed) — он сильнее любого CSS и не перебивается. ---
 var HEADER_HTML =
-  '<header class="header">' +
-    '<div class="header-inner">' +
-      '<a href="index.html"><img src="images/logo.jpg" alt="А-СЕРВЕРС" class="logo"></a>' +
-      '<button class="burger" id="burger" aria-label="Меню">' +
+  '<header class="as-header" style="position:fixed; top:0; left:0; width:100%; z-index:1000;">' +
+    '<div class="as-header-in">' +
+      '<a href="index.html" class="as-logo"><img src="images/logo.jpg" alt="А-СЕРВЕРС"></a>' +
+      '<button class="as-burger" id="asBurger" aria-label="Меню">' +
         '<span></span><span></span><span></span>' +
       '</button>' +
-      '<nav class="nav" id="nav">' +
-        '<ul class="menu">' +
+      '<nav class="as-nav" id="asNav">' +
+        '<ul class="as-menu">' +
           '<li><a href="index.html">Главное</a></li>' +
-          '<li class="has-sub"><a href="projects.html">Наши проекты</a>' +
-            '<ul class="submenu">' +
+          '<li class="as-has-sub"><a href="projects.html">Наши проекты</a>' +
+            '<ul class="as-sub">' +
               '<li><a href="russian-solutions.html">Российские решения</a></li>' +
-              '<li><a href="import.html">Импорт</a></li>' +
             '</ul>' +
           '</li>' +
           '<li><a href="partners.html">Наши партнёры</a></li>' +
@@ -46,9 +46,10 @@ var FOOTER_CONTACTS_HTML =
 var FOOTER_NAV_HTML =
   '<div class="footer-nav">' +
     '<a href="index.html">Главная</a>' +
-    '<a href="support.html">Техническая поддержка</a>' +
+    '<a href="sys-integration.html">Системная интеграция</a>' +
     '<a href="contract.html">Каталог (производство)</a>' +
     '<a href="contacts.html">Контакты</a>' +
+    '<a href="support.html">Техническая поддержка</a>' +
   '</div>';
 
 // --- Cookie-баннер (общий для обоих вариантов) ---
@@ -61,7 +62,7 @@ var COOKIE_HTML =
     '</div>' +
   '</div>';
 
-// --- Подвал, вариант 1 (главная, тест и остальные страницы):
+// --- Подвал, вариант 1 (главная, контакты и остальные страницы):
 // контакты слева, ссылки по центру, логотип справа ---
 var FOOTER_HTML =
   '<footer class="footer">' +
@@ -74,12 +75,13 @@ var FOOTER_HTML =
   '</footer>' +
   COOKIE_HTML;
 
-// --- Подвал, вариант 2 (Импорт, Российские решения, Контакты):
-// логотип слева, контакты справа — как в оригинале этих страниц ---
+// --- Подвал, вариант 2 (Импорт):
+// логотип слева, ссылки по центру, контакты справа — как в оригинале этой страницы ---
 var FOOTER_HTML_ALT =
   '<footer class="footer footer-alt">' +
     '<div class="footer-inner">' +
-      '<img src="images/logo-footer.png" alt="А-СЕРВЕРС" class="footer-logo">' +
+      '<img src="images/logo-white.png" alt="А-СЕРВЕРС" class="footer-logo">' +
+      FOOTER_NAV_HTML +
       FOOTER_CONTACTS_HTML +
     '</div>' +
     '<div class="footer-copy">© Данный сайт создан студией web-разработки и системной интеграции ООО «А-СЕРВЕРС»</div>' +
@@ -90,26 +92,33 @@ var FOOTER_HTML_ALT =
 (function(){
   var h = document.getElementById('site-header');
   var f = document.getElementById('site-footer');
-  if (h) h.innerHTML = HEADER_HTML;
+  if (h) {
+    h.innerHTML = HEADER_HTML;
+    // Отступ контента под фиксированной шапкой (высота шапки = логотип + отступы)
+    var pad = '108px';
+    if (window.innerWidth <= 1240) pad = '92px';
+    if (window.innerWidth <= 960)  pad = '76px';
+    document.body.style.paddingTop = pad;
+  }
 
   // Страницы со «зеркальным» подвалом: логотип слева, контакты справа
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  var altPages = ['import.html', 'russian-solutions.html', 'contacts.html'];
+  var altPages = ['import.html'];
   if (f) f.innerHTML = (altPages.indexOf(page) !== -1) ? FOOTER_HTML_ALT : FOOTER_HTML;
 
   // Подсветка активного пункта меню по имени текущего файла
   if (page === '') page = 'index.html';
-  var links = document.querySelectorAll('.menu a');
+  var links = document.querySelectorAll('.as-menu a');
   for (var i = 0; i < links.length; i++) {
     var href = (links[i].getAttribute('href') || '').toLowerCase();
-    if (href === page) links[i].classList.add('active');
+    if (href === page) links[i].classList.add('as-active');
   }
 })();
 
 // --- Бургер-меню на мобильных ---
-var burger = document.getElementById('burger');
-var nav = document.getElementById('nav');
-if (burger && nav) burger.addEventListener('click', function(){ nav.classList.toggle('open'); });
+var burger = document.getElementById('asBurger');
+var nav = document.getElementById('asNav');
+if (burger && nav) burger.addEventListener('click', function(){ nav.classList.toggle('as-open'); });
 
 // --- Cookie-баннер: выбор запоминается в localStorage ---
 function cookieChoice(v){
@@ -131,34 +140,17 @@ function demoSend(e){
   return false;
 }
 
-
-// ============================================================
-// Мобильные правила шапки (вместо includes.css — вшито сюда)
-// ============================================================
-(function(){
-  var css =
-    '@media (max-width: 900px){' +
-      '.header-inner{flex-wrap:wrap}' +
-      '.nav{margin-left:0;width:100%;order:3}' +
-      '.menu{flex-direction:column;align-items:flex-start}' +
-      '.has-sub.open>.submenu{display:block;position:static;border:none;box-shadow:none;padding-left:14px}' +
-    '}';
-  var s = document.createElement('style');
-  s.textContent = css;
-  document.head.appendChild(s);
-})();
-
 // Тап по «Наши проекты» на телефоне: первый тап раскрывает подменю,
 // второй — ведёт на страницу (на компьютере работает наведение)
 (function(){
-  var links = document.querySelectorAll('.has-sub > a');
+  var links = document.querySelectorAll('.as-has-sub > a');
   for (var i = 0; i < links.length; i++) {
     links[i].addEventListener('click', function(e){
-      if (window.innerWidth > 900) return;
+      if (window.innerWidth > 960) return;
       var li = this.parentNode;
-      if (!li.classList.contains('open')) {
+      if (!li.classList.contains('as-open')) {
         e.preventDefault();
-        li.classList.add('open');
+        li.classList.add('as-open');
       }
     });
   }
