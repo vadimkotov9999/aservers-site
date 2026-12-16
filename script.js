@@ -6,25 +6,25 @@
 // --- Мобильные стили: вставляются скриптом на любую страницу сайта ---
 var AS_MOBILE_CSS =
 '@media (max-width: 960px) {' +
-  '.as-header-in { justify-content:center; padding:10px 14px; gap:10px; position:relative; }' +
-  '.as-logo { margin:0 auto; }' +
-  '.as-logo img { height:auto; width:auto; max-height:64px; max-width:calc(100vw - 120px); }' +
+  '.as-header-in { justify-content:center; padding:10px 14px; gap:0; position:relative; }' +
+  '.as-logo { margin:0 auto; display:block; }' +
+  '.as-logo img { display:block; margin:0 auto; height:auto; width:auto;' +
+    'max-height:64px; max-width:calc(100vw - 120px); mix-blend-mode:multiply; }' +
   '.as-burger { position:absolute; right:14px; top:50%; transform:translateY(-50%); padding:10px; }' +
-'}' +
-'.as-pagenav { display:none; }' +
-'@media (max-width: 960px) {' +
-  '.as-pagenav { display:flex; position:sticky; top:84px; z-index:900; gap:8px;' +
-    'overflow-x:auto; -webkit-overflow-scrolling:touch; padding:10px 16px;' +
-    'margin:-30px -20px 18px; background:#0f5132; scrollbar-width:none; }' +
-  '.as-pagenav::-webkit-scrollbar { display:none; }' +
-  '.as-pn { flex:0 0 auto; padding:9px 16px; border-radius:22px; background:rgba(255,255,255,.12);' +
-    'border:1px solid rgba(255,255,255,.28); color:#fff; font-size:13.5px;' +
-    'text-decoration:none; white-space:nowrap; }' +
-  '.as-pn:active { background:rgba(255,255,255,.25); }' +
-  '.as-pn-on { background:#e8710a; border-color:#e8710a; }' +
+  '.as-nav { display:none; position:absolute; top:100%; left:0; right:0; background:#fff;' +
+    'box-shadow:0 8px 24px rgba(0,0,0,.12); }' +
+  '.as-nav.as-open { display:block; }' +
+  '.as-menu { flex-direction:column; align-items:stretch; padding:6px 0; }' +
+  '.as-menu > li { border-bottom:1px solid #f0f0f0; }' +
+  '.as-menu > li:last-child { border-bottom:none; }' +
+  '.as-menu > li > a { display:block; padding:13px 18px; font-size:16px; color:#222;' +
+    'border-radius:0; text-align:left; }' +
+  '.as-menu > li > a.as-active { background:#0f5132; color:#fff; }' +
+  '.as-sub { position:static; box-shadow:none; border:none; display:block;' +
+    'margin:0; padding:0 0 6px 0; list-style:none; }' +
+  '.as-sub a { display:block; padding:11px 18px 11px 34px; font-size:15px; color:#555; border-radius:0; }' +
 '}' +
 '@media (max-width: 640px) {' +
-  '.as-pagenav { margin:-20px -14px 16px; padding:10px 14px; }' +
   '.main { padding:20px 14px 40px; max-width:100%; }' +
   'h1 { font-size:24px; } h2 { font-size:19px; }' +
   '.block { padding:16px; margin-bottom:18px; }' +
@@ -161,34 +161,6 @@ function currentPage(){
     var href = (links[i].getAttribute('href') || '').toLowerCase();
     if (href === page) links[i].classList.add('as-active');
   }
-})();
-
-// --- Лента переходов между страницами (только мобильные) ---
-(function(){
-  if (window.innerWidth > 960) return;
-  var pages = [
-    ['index.html',            'Главная'],
-    ['sys-integration.html',  'Интеграция'],
-    ['contract.html',         'Каталог'],
-    ['projects.html',         'Проекты'],
-    ['russian-solutions.html','Российские решения'],
-    ['partners.html',         'Партнёры'],
-    ['contacts.html',         'Контакты'],
-    ['support.html',          'Поддержка']
-  ];
-  var current = currentPage();
-  var bar = document.createElement('nav');
-  bar.className = 'as-pagenav';
-  for (var i = 0; i < pages.length; i++) {
-    var a = document.createElement('a');
-    a.className = 'as-pn';
-    a.href = pages[i][0];
-    a.textContent = pages[i][1];
-    if (pages[i][0] === current) a.classList.add('as-pn-on');
-    bar.appendChild(a);
-  }
-  var main = document.querySelector('.main');
-  if (main) main.insertBefore(bar, main.firstChild);
 })();
 
 // --- На главной на телефоне: вторая из двух верхних картинок скрыта ---
