@@ -1,8 +1,60 @@
 // ============================================================
-// А-СЕРВЕРС — скрипты сайта
-// Шапка и подвал лежат ЗДЕСЬ (переменные HEADER_HTML и FOOTER_HTML).
-// Правка внешнего вида шапки/подвала делается в одном месте — тут.
+// А-СЕРВЕРС — скрипты сайта. Шапка, подвал и ВСЕ мобильные стили
+// живут здесь: правится один файл, style.css можно не трогать.
 // ============================================================
+
+// --- Мобильные стили: вставляются скриптом на любую страницу сайта ---
+var AS_MOBILE_CSS =
+'@media (max-width: 960px) {' +
+  '.as-header-in { justify-content:center; padding:10px 14px; gap:10px; position:relative; }' +
+  '.as-logo { margin:0 auto; }' +
+  '.as-logo img { height:auto; width:auto; max-height:64px; max-width:calc(100vw - 120px); }' +
+  '.as-burger { position:absolute; right:14px; top:50%; transform:translateY(-50%); padding:10px; }' +
+'}' +
+'.as-pagenav { display:none; }' +
+'@media (max-width: 960px) {' +
+  '.as-pagenav { display:flex; position:sticky; top:84px; z-index:900; gap:8px;' +
+    'overflow-x:auto; -webkit-overflow-scrolling:touch; padding:10px 16px;' +
+    'margin:-30px -20px 18px; background:#0f5132; scrollbar-width:none; }' +
+  '.as-pagenav::-webkit-scrollbar { display:none; }' +
+  '.as-pn { flex:0 0 auto; padding:9px 16px; border-radius:22px; background:rgba(255,255,255,.12);' +
+    'border:1px solid rgba(255,255,255,.28); color:#fff; font-size:13.5px;' +
+    'text-decoration:none; white-space:nowrap; }' +
+  '.as-pn:active { background:rgba(255,255,255,.25); }' +
+  '.as-pn-on { background:#e8710a; border-color:#e8710a; }' +
+'}' +
+'@media (max-width: 640px) {' +
+  '.as-pagenav { margin:-20px -14px 16px; padding:10px 14px; }' +
+  '.main { padding:20px 14px 40px; max-width:100%; }' +
+  'h1 { font-size:24px; } h2 { font-size:19px; }' +
+  '.block { padding:16px; margin-bottom:18px; }' +
+  '.hero { padding:16px; gap:14px; margin-bottom:18px; }' +
+  '.lead { font-size:15.5px; }' +
+  '.card { padding:14px; } .cards { gap:12px; }' +
+  '.hero-img img, .page-banner { max-height:300px; object-fit:cover; margin-left:auto; margin-right:auto; }' +
+  '.form, .form input, .form select, .form textarea { width:100%; font-size:16px; }' +
+  '.btn { width:100%; text-align:center; }' +
+  '.cookie { width:calc(100% - 24px); padding:14px 16px; flex-direction:column; align-items:flex-start; }' +
+  '.cookie-btns { width:100%; } .cookie-btns .btn { width:auto; flex:1; }' +
+  '.footer-inner { padding:28px 16px 16px; gap:20px; flex-direction:column;' +
+    'align-items:center; text-align:center; justify-content:center; }' +
+  '.footer-contacts { max-width:none; width:100%; }' +
+  '.footer-title { font-size:18px; }' +
+  '.footer p { font-size:14.5px; margin-bottom:8px; }' +
+  '.footer-nav { width:100%; margin:0; padding:0; align-items:center; }' +
+  '.footer-nav a { text-align:center; padding:2px 0; }' +
+  '.footer-logo { height:auto; max-height:110px; margin:4px auto 0; }' +
+  '.footer-alt .footer-logo { max-height:90px; }' +
+  '.footer-copy { padding:0 16px 20px; }' +
+  '.footer, .as-header-in { max-width:100%; }' +
+'}';
+
+// --- Вставка мобильных стилей (в конец head — сильнее style.css) ---
+(function(){
+  var st = document.createElement('style');
+  st.textContent = AS_MOBILE_CSS;
+  document.head.appendChild(st);
+})();
 
 // --- Шапка ---
 var HEADER_HTML =
@@ -84,6 +136,11 @@ var FOOTER_HTML_ALT =
   '</footer>' +
   COOKIE_HTML;
 
+// --- Текущая страница ---
+function currentPage(){
+  return (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+}
+
 // --- Вставка шапки и подвала ---
 (function(){
   var h = document.getElementById('site-header');
@@ -95,12 +152,10 @@ var FOOTER_HTML_ALT =
     if (window.innerWidth <= 960)  pad = '88px';
     document.body.style.paddingTop = pad;
   }
-
-  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var page = currentPage();
   var altPages = ['import.html'];
   if (f) f.innerHTML = (altPages.indexOf(page) !== -1) ? FOOTER_HTML_ALT : FOOTER_HTML;
 
-  if (page === '') page = 'index.html';
   var links = document.querySelectorAll('.as-menu a');
   for (var i = 0; i < links.length; i++) {
     var href = (links[i].getAttribute('href') || '').toLowerCase();
@@ -108,10 +163,9 @@ var FOOTER_HTML_ALT =
   }
 })();
 
-// --- Мобильная лента переходов МЕЖДУ СТРАНИЦАМИ ---
-// Тёмно-изумрудная полоса под шапкой: чипы со страницами сайта,
-// текущая страница подсвечена оранжевым. Листается пальцем.
+// --- Лента переходов между страницами (только мобильные) ---
 (function(){
+  if (window.innerWidth > 960) return;
   var pages = [
     ['index.html',            'Главная'],
     ['sys-integration.html',  'Интеграция'],
@@ -122,7 +176,7 @@ var FOOTER_HTML_ALT =
     ['contacts.html',         'Контакты'],
     ['support.html',          'Поддержка']
   ];
-  var current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var current = currentPage();
   var bar = document.createElement('nav');
   bar.className = 'as-pagenav';
   for (var i = 0; i < pages.length; i++) {
@@ -139,7 +193,7 @@ var FOOTER_HTML_ALT =
 
 // --- На главной на телефоне: вторая из двух верхних картинок скрыта ---
 (function(){
-  if ((location.pathname.split('/').pop() || 'index.html').toLowerCase() !== 'index.html') return;
+  if (currentPage() !== 'index.html') return;
   if (window.innerWidth > 640) return;
   var imgs = document.querySelectorAll('.main img');
   if (imgs.length >= 2) imgs[1].style.display = 'none';
