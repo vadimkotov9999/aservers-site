@@ -11,10 +11,10 @@ var AS_MOBILE_CSS =
   '.as-logo { margin:0 auto; display:block; }' +
   '.as-logo img { display:block; margin:0 auto; height:auto; width:auto;' +
     'max-height:64px; max-width:calc(100vw - 60px); mix-blend-mode:multiply; }' +
-  /* Бургер и выпадающее меню на телефоне не нужны: переходы через зелёную полосу */
+  /* Бургер и выпадающее меню на телефоне не нужны */
   '.as-burger { display:none !important; }' +
   '.as-nav { display:none !important; }' +
-  /* Зелёная полоса переходов: вплотную к шапке, липнет под ней при прокрутке */
+  /* Зелёная полоса переходов: вплотную к шапке */
   '.as-pagenav { display:flex; position:sticky; top:84px; z-index:900; gap:8px;' +
     'overflow-x:auto; -webkit-overflow-scrolling:touch; padding:10px 14px;' +
     'margin:-30px -20px 18px; background:#0f5132; scrollbar-width:none; }' +
@@ -33,7 +33,9 @@ var AS_MOBILE_CSS =
   '.hero { padding:16px; gap:14px; margin-bottom:18px; }' +
   '.lead { font-size:15.5px; }' +
   '.card { padding:14px; } .cards { gap:12px; }' +
-  '.hero-img img, .page-banner { max-height:300px; object-fit:cover; margin-left:auto; margin-right:auto; }' +
+  /* Фото с белым фоном: убираем тень и серую подложку, выравниваем в чистый белый */
+  '.main img { box-shadow:none; background:#fff; mix-blend-mode:multiply; border-radius:0; }' +
+  '.hero-img img, .page-banner { box-shadow:none; border:none; }' +
   '.form, .form input, .form select, .form textarea { width:100%; font-size:16px; }' +
   '.btn { width:100%; text-align:center; }' +
   '.cookie { width:calc(100% - 24px); padding:14px 16px; flex-direction:column; align-items:flex-start; }' +
@@ -45,7 +47,7 @@ var AS_MOBILE_CSS =
   '.footer p { font-size:14.5px; margin-bottom:8px; }' +
   '.footer-nav { width:100%; margin:0; padding:0; align-items:center; }' +
   '.footer-nav a { text-align:center; padding:2px 0; }' +
-  '.footer-logo { height:auto; max-height:110px; margin:4px auto 0; }' +
+  '.footer-logo { height:auto; max-height:110px; margin:4px auto 0; filter:none; mix-blend-mode:normal; }' +
   '.footer-alt .footer-logo { max-height:90px; }' +
   '.footer-copy { padding:0 16px 20px; }' +
   '.footer, .as-header-in { max-width:100%; }' +
@@ -144,8 +146,7 @@ function currentPage(){
 }
 
 // --- Отступ контента под фиксированной шапкой.
-//     На телефоне 84px — ровно высота шапки (64 логотип + 2 по 10 отступа):
-//     зелёная полоса начинается сразу под ней, без белого зазора. ---
+//     На телефоне 84px — ровно высота шапки: зелёная полоса сразу под ней. ---
 function headerPad(){
   if (window.innerWidth <= 960)  return '84px';
   if (window.innerWidth <= 1240) return '92px';
@@ -172,7 +173,6 @@ function headerPad(){
 })();
 
 // --- Зелёная полоса переходов между страницами (только мобильные) ---
-// Вплотную к шапке: sticky на высоте шапки, без зазора сверху.
 (function(){
   if (window.innerWidth > 960) return;
   var pages = [
@@ -200,7 +200,8 @@ function headerPad(){
   if (main) main.insertBefore(bar, main.firstChild);
 })();
 
-// --- На главной на телефоне: вторая из двух верхних картинок скрыта ---
+// --- На главной на телефоне: вторая из двух верхних картинок скрыта,
+// чтобы не было «две картинки подряд» ---
 (function(){
   if (currentPage() !== 'index.html') return;
   if (window.innerWidth > 640) return;
@@ -208,7 +209,7 @@ function headerPad(){
   if (imgs.length >= 2) imgs[1].style.display = 'none';
 })();
 
-// --- Бургер-меню (на компьютере скрыто, оставлено для совместимости) ---
+// --- Бургер-меню (на телефоне скрыт стилями, оставлен для компьютерной версии) ---
 var burger = document.getElementById('asBurger');
 var nav = document.getElementById('asNav');
 if (burger && nav) burger.addEventListener('click', function(){ nav.classList.toggle('as-open'); });
@@ -231,6 +232,21 @@ function demoSend(e){
   e.target.reset();
   return false;
 }
+
+// --- Тап по «Наши проекты» на телефоне: первый тап раскрывает подменю ---
+(function(){
+  var links = document.querySelectorAll('.as-has-sub > a');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function(e){
+      if (window.innerWidth > 960) return;
+      var li = this.parentNode;
+      if (!li.classList.contains('as-open')) {
+        e.preventDefault();
+        li.classList.add('as-open');
+      }
+    });
+  }
+})();
 
 // --- Пересчёт отступа под шапкой при повороте экрана ---
 window.addEventListener('resize', function(){
