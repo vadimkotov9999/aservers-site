@@ -6,25 +6,27 @@
 // --- Мобильные стили: вставляются скриптом на любую страницу сайта ---
 var AS_MOBILE_CSS =
 '@media (max-width: 960px) {' +
+  /* Шапка: только логотип по центру */
   '.as-header-in { justify-content:center; padding:10px 14px; gap:0; position:relative; }' +
   '.as-logo { margin:0 auto; display:block; }' +
   '.as-logo img { display:block; margin:0 auto; height:auto; width:auto;' +
-    'max-height:64px; max-width:calc(100vw - 120px); mix-blend-mode:multiply; }' +
-  '.as-burger { position:absolute; right:14px; top:50%; transform:translateY(-50%); padding:10px; }' +
-  '.as-nav { display:none; position:absolute; top:100%; left:0; right:0; background:#fff;' +
-    'box-shadow:0 8px 24px rgba(0,0,0,.12); }' +
-  '.as-nav.as-open { display:block; }' +
-  '.as-menu { flex-direction:column; align-items:stretch; padding:6px 0; }' +
-  '.as-menu > li { border-bottom:1px solid #f0f0f0; }' +
-  '.as-menu > li:last-child { border-bottom:none; }' +
-  '.as-menu > li > a { display:block; padding:13px 18px; font-size:16px; color:#222;' +
-    'border-radius:0; text-align:left; }' +
-  '.as-menu > li > a.as-active { background:#0f5132; color:#fff; }' +
-  '.as-sub { position:static; box-shadow:none; border:none; display:block;' +
-    'margin:0; padding:0 0 6px 0; list-style:none; }' +
-  '.as-sub a { display:block; padding:11px 18px 11px 34px; font-size:15px; color:#555; border-radius:0; }' +
+    'max-height:64px; max-width:calc(100vw - 60px); mix-blend-mode:multiply; }' +
+  /* Бургер и выпадающее меню на телефоне не нужны: переходы через зелёную полосу */
+  '.as-burger { display:none !important; }' +
+  '.as-nav { display:none !important; }' +
+  /* Зелёная полоса переходов: вплотную к шапке, липнет под ней при прокрутке */
+  '.as-pagenav { display:flex; position:sticky; top:84px; z-index:900; gap:8px;' +
+    'overflow-x:auto; -webkit-overflow-scrolling:touch; padding:10px 14px;' +
+    'margin:-30px -20px 18px; background:#0f5132; scrollbar-width:none; }' +
+  '.as-pagenav::-webkit-scrollbar { display:none; }' +
+  '.as-pn { flex:0 0 auto; padding:9px 16px; border-radius:22px; background:rgba(255,255,255,.12);' +
+    'border:1px solid rgba(255,255,255,.28); color:#fff; font-size:13.5px;' +
+    'text-decoration:none; white-space:nowrap; }' +
+  '.as-pn:active { background:rgba(255,255,255,.25); }' +
+  '.as-pn-on { background:#e8710a; border-color:#e8710a; }' +
 '}' +
 '@media (max-width: 640px) {' +
+  '.as-pagenav { margin:-20px -14px 16px; padding:10px 12px; }' +
   '.main { padding:20px 14px 40px; max-width:100%; }' +
   'h1 { font-size:24px; } h2 { font-size:19px; }' +
   '.block { padding:16px; margin-bottom:18px; }' +
@@ -141,16 +143,22 @@ function currentPage(){
   return (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 }
 
+// --- Отступ контента под фиксированной шапкой.
+//     На телефоне 84px — ровно высота шапки (64 логотип + 2 по 10 отступа):
+//     зелёная полоса начинается сразу под ней, без белого зазора. ---
+function headerPad(){
+  if (window.innerWidth <= 960)  return '84px';
+  if (window.innerWidth <= 1240) return '92px';
+  return '108px';
+}
+
 // --- Вставка шапки и подвала ---
 (function(){
   var h = document.getElementById('site-header');
   var f = document.getElementById('site-footer');
   if (h) {
     h.innerHTML = HEADER_HTML;
-    var pad = '108px';
-    if (window.innerWidth <= 1240) pad = '92px';
-    if (window.innerWidth <= 960)  pad = '88px';
-    document.body.style.paddingTop = pad;
+    document.body.style.paddingTop = headerPad();
   }
   var page = currentPage();
   var altPages = ['import.html'];
@@ -163,6 +171,35 @@ function currentPage(){
   }
 })();
 
+// --- Зелёная полоса переходов между страницами (только мобильные) ---
+// Вплотную к шапке: sticky на высоте шапки, без зазора сверху.
+(function(){
+  if (window.innerWidth > 960) return;
+  var pages = [
+    ['index.html',            'Главная'],
+    ['sys-integration.html',  'Интеграция'],
+    ['contract.html',         'Каталог'],
+    ['projects.html',         'Проекты'],
+    ['russian-solutions.html','Российские решения'],
+    ['partners.html',         'Партнёры'],
+    ['contacts.html',         'Контакты'],
+    ['support.html',          'Поддержка']
+  ];
+  var current = currentPage();
+  var bar = document.createElement('nav');
+  bar.className = 'as-pagenav';
+  for (var i = 0; i < pages.length; i++) {
+    var a = document.createElement('a');
+    a.className = 'as-pn';
+    a.href = pages[i][0];
+    a.textContent = pages[i][1];
+    if (pages[i][0] === current) a.classList.add('as-pn-on');
+    bar.appendChild(a);
+  }
+  var main = document.querySelector('.main');
+  if (main) main.insertBefore(bar, main.firstChild);
+})();
+
 // --- На главной на телефоне: вторая из двух верхних картинок скрыта ---
 (function(){
   if (currentPage() !== 'index.html') return;
@@ -171,7 +208,7 @@ function currentPage(){
   if (imgs.length >= 2) imgs[1].style.display = 'none';
 })();
 
-// --- Бургер-меню ---
+// --- Бургер-меню (на компьютере скрыто, оставлено для совместимости) ---
 var burger = document.getElementById('asBurger');
 var nav = document.getElementById('asNav');
 if (burger && nav) burger.addEventListener('click', function(){ nav.classList.toggle('as-open'); });
@@ -195,25 +232,7 @@ function demoSend(e){
   return false;
 }
 
-// --- Тап по «Наши проекты» на телефоне: первый тап раскрывает подменю ---
-(function(){
-  var links = document.querySelectorAll('.as-has-sub > a');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function(e){
-      if (window.innerWidth > 960) return;
-      var li = this.parentNode;
-      if (!li.classList.contains('as-open')) {
-        e.preventDefault();
-        li.classList.add('as-open');
-      }
-    });
-  }
-})();
-
 // --- Пересчёт отступа под шапкой при повороте экрана ---
 window.addEventListener('resize', function(){
-  var pad = '108px';
-  if (window.innerWidth <= 1240) pad = '92px';
-  if (window.innerWidth <= 960)  pad = '88px';
-  document.body.style.paddingTop = pad;
+  document.body.style.paddingTop = headerPad();
 });
