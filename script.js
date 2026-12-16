@@ -11,10 +11,10 @@ var AS_MOBILE_CSS =
   '.as-logo { margin:0 auto; display:block; }' +
   '.as-logo img { display:block; margin:0 auto; height:auto; width:auto;' +
     'max-height:64px; max-width:calc(100vw - 60px); mix-blend-mode:multiply; }' +
-  /* Бургер и выпадающее меню на телефоне не нужны */
+  /* Бургер и выпадающее меню на телефоне не нужны: переходы через зелёную полосу */
   '.as-burger { display:none !important; }' +
   '.as-nav { display:none !important; }' +
-  /* Зелёная полоса переходов: вплотную к шапке */
+  /* Зелёная полоса переходов: вплотную к шапке, липнет под ней при прокрутке */
   '.as-pagenav { display:flex; position:sticky; top:84px; z-index:900; gap:8px;' +
     'overflow-x:auto; -webkit-overflow-scrolling:touch; padding:10px 14px;' +
     'margin:-30px -20px 18px; background:#0f5132; scrollbar-width:none; }' +
@@ -33,13 +33,15 @@ var AS_MOBILE_CSS =
   '.hero { padding:16px; gap:14px; margin-bottom:18px; }' +
   '.lead { font-size:15.5px; }' +
   '.card { padding:14px; } .cards { gap:12px; }' +
-  /* Фото с белым фоном: убираем тень и серую подложку, выравниваем в чистый белый */
-  '.main img { box-shadow:none; background:#fff; mix-blend-mode:multiply; border-radius:0; }' +
-  '.hero-img img, .page-banner { box-shadow:none; border:none; }' +
+  /* Фото с белым фоном: глушим тень и серую подложку со старого style.css */
+  '.main img { box-shadow:none !important; background:#fff !important;' +
+    'border-radius:0; mix-blend-mode:multiply; }' +
+  '.hero-img, .page-banner, .hero-img img, .block img { box-shadow:none !important; }' +
   '.form, .form input, .form select, .form textarea { width:100%; font-size:16px; }' +
   '.btn { width:100%; text-align:center; }' +
   '.cookie { width:calc(100% - 24px); padding:14px 16px; flex-direction:column; align-items:flex-start; }' +
   '.cookie-btns { width:100%; } .cookie-btns .btn { width:auto; flex:1; }' +
+  /* Подвал: весь текст по центру */
   '.footer-inner { padding:28px 16px 16px; gap:20px; flex-direction:column;' +
     'align-items:center; text-align:center; justify-content:center; }' +
   '.footer-contacts { max-width:none; width:100%; }' +
@@ -146,7 +148,7 @@ function currentPage(){
 }
 
 // --- Отступ контента под фиксированной шапкой.
-//     На телефоне 84px — ровно высота шапки: зелёная полоса сразу под ней. ---
+//     На телефоне 84px — ровно высота шапки: зелёная полоса сразу под ней, без зазора. ---
 function headerPad(){
   if (window.innerWidth <= 960)  return '84px';
   if (window.innerWidth <= 1240) return '92px';
@@ -200,8 +202,7 @@ function headerPad(){
   if (main) main.insertBefore(bar, main.firstChild);
 })();
 
-// --- На главной на телефоне: вторая из двух верхних картинок скрыта,
-// чтобы не было «две картинки подряд» ---
+// --- На главной на телефоне: вторая из двух верхних картинок скрыта ---
 (function(){
   if (currentPage() !== 'index.html') return;
   if (window.innerWidth > 640) return;
@@ -209,7 +210,7 @@ function headerPad(){
   if (imgs.length >= 2) imgs[1].style.display = 'none';
 })();
 
-// --- Бургер-меню (на телефоне скрыт стилями, оставлен для компьютерной версии) ---
+// --- Бургер-меню (на телефоне скрыт стилями, оставлен для совместимости) ---
 var burger = document.getElementById('asBurger');
 var nav = document.getElementById('asNav');
 if (burger && nav) burger.addEventListener('click', function(){ nav.classList.toggle('as-open'); });
@@ -232,21 +233,6 @@ function demoSend(e){
   e.target.reset();
   return false;
 }
-
-// --- Тап по «Наши проекты» на телефоне: первый тап раскрывает подменю ---
-(function(){
-  var links = document.querySelectorAll('.as-has-sub > a');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function(e){
-      if (window.innerWidth > 960) return;
-      var li = this.parentNode;
-      if (!li.classList.contains('as-open')) {
-        e.preventDefault();
-        li.classList.add('as-open');
-      }
-    });
-  }
-})();
 
 // --- Пересчёт отступа под шапкой при повороте экрана ---
 window.addEventListener('resize', function(){
