@@ -372,3 +372,33 @@ h2 { font-size: 24px; margin-bottom: 12px; }
   /* Страховка от горизонтального хода */
   .footer, .main, .as-header-in { max-width: 100%; }
 }
+/* ============================================================
+   ПРАВКА МЕНЮ — подчёркивание пунктов
+   Без оранжевой подложки. Черта: толстый вытянутый
+   прямоугольник с закруглёнными концами под текстом пункта.
+   ============================================================ */
+.as-header .as-menu a { position: relative; }
+.as-header .as-menu a:not(.as-active):hover {
+  background: transparent;
+  color: #b4530a;
+  box-shadow: none;
+}
+.as-header .as-menu a::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 1px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--as-orange);
+  opacity: 0;
+  transform: scaleX(.6);
+  transition: opacity .2s, transform .2s;
+}
+.as-header .as-menu a:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.as-header .as-menu a.as-active::after { display: none; }
+
