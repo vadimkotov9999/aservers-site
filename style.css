@@ -67,8 +67,9 @@ a { color: inherit; }
 /* ============================================================
    ШАПКА — единый шаблон (вставляется script.js, классы as-)
    Зафиксирована сверху: fixed и в CSS, и встроенным стилем в script.js.
+   Оранжевый #ea5b0c — снят с логотипа А-СЕРВЕРС.
    ============================================================ */
-:root { --as-emerald: #0f5132; --as-orange: #e8710a; }
+:root { --as-emerald: #0f5132; --as-orange: #ea5b0c; }
 .as-header {
   position: fixed;
   top: 0;
@@ -86,8 +87,9 @@ a { color: inherit; }
 .as-nav { margin-left: auto; min-width: 0; }
 .as-menu { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; row-gap: 4px; column-gap: 10px; list-style: none; margin: 0; padding: 0; }
 .as-menu > li { position: relative; }
-.as-menu a { display: block; position: relative; padding: 7px 12px; border-radius: 10px; text-decoration: none; color: #222; font-size: 13.5px; white-space: nowrap; transition: background .2s, color .2s; }
-/* Подчёркивание: оранжевый прямоугольник с закруглением под текстом пункта */
+.as-menu a { display: block; position: relative; padding: 7px 12px; border-radius: 10px; text-decoration: none; color: #222; font-size: 13.5px; white-space: nowrap; }
+/* Подчёркивание: оранжевый прямоугольник с закруглением под текстом пункта,
+   появляется сразу, без анимации */
 .as-menu a::after {
   content: '';
   position: absolute;
@@ -98,14 +100,12 @@ a { color: inherit; }
   border-radius: 4px;
   background: var(--as-orange);
   opacity: 0;
-  transform: scaleX(.6);
-  transition: opacity .2s, transform .2s;
 }
 .as-menu a:not(.as-active):hover { background: transparent; color: #b4530a; }
-.as-menu a:hover::after { opacity: 1; transform: scaleX(1); }
-.as-menu a.as-active::after { display: none; }
+.as-menu a:hover::after { opacity: 1; }
 .as-menu a.as-active { background: #1b1b1b; color: #fff; }
 .as-menu a.as-active:hover { background: #1b1b1b; color: #fff; }
+.as-menu a.as-active::after { display: none; }
 .as-sub {
   position: absolute;
   top: 100%;
@@ -347,7 +347,7 @@ h2 { font-size: 24px; margin-bottom: 12px; }
     white-space: nowrap;
   }
   .as-pn:active { background: rgba(255,255,255,.25); }
-  .as-pn-on { background: #e8710a; border-color: #e8710a; }
+  .as-pn-on { background: #ea5b0c; border-color: #ea5b0c; }
 }
 
 .main h2 { scroll-margin-top: 160px; }
