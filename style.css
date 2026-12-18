@@ -86,10 +86,26 @@ a { color: inherit; }
 .as-nav { margin-left: auto; min-width: 0; }
 .as-menu { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; row-gap: 4px; column-gap: 10px; list-style: none; margin: 0; padding: 0; }
 .as-menu > li { position: relative; }
-.as-menu a { display: block; padding: 7px 12px; border-radius: 10px; text-decoration: none; color: #222; font-size: 13.5px; white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s, border-radius .2s; }
-.as-menu a:hover { background: transparent; color: #b4530a; border-radius: 0 0 12px 12px; box-shadow: inset 0 -4px 0 var(--as-orange); }
+.as-menu a { display: block; position: relative; padding: 7px 12px; border-radius: 10px; text-decoration: none; color: #222; font-size: 13.5px; white-space: nowrap; transition: background .2s, color .2s; }
+/* Подчёркивание: оранжевый прямоугольник с закруглением под текстом пункта */
+.as-menu a::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 1px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--as-orange);
+  opacity: 0;
+  transform: scaleX(.6);
+  transition: opacity .2s, transform .2s;
+}
+.as-menu a:not(.as-active):hover { background: transparent; color: #b4530a; }
+.as-menu a:hover::after { opacity: 1; transform: scaleX(1); }
+.as-menu a.as-active::after { display: none; }
 .as-menu a.as-active { background: #1b1b1b; color: #fff; }
-.as-menu a.as-active:hover { background: #1b1b1b; color: #fff; box-shadow: none; }
+.as-menu a.as-active:hover { background: #1b1b1b; color: #fff; }
 .as-sub {
   position: absolute;
   top: 100%;
@@ -109,6 +125,7 @@ a { color: inherit; }
 }
 .as-menu li:hover > .as-sub { display: block; }
 .as-sub a { padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+.as-sub a::after { display: none; }
 .as-burger { display: none; margin-left: auto; background: none; border: none; cursor: pointer; padding: 8px; }
 .as-burger span { display: block; width: 26px; height: 3px; background: #1b1b1b; margin: 5px 0; border-radius: 2px; }
 @media (max-width: 960px) {
@@ -372,33 +389,3 @@ h2 { font-size: 24px; margin-bottom: 12px; }
   /* Страховка от горизонтального хода */
   .footer, .main, .as-header-in { max-width: 100%; }
 }
-/* ============================================================
-   ПРАВКА МЕНЮ — подчёркивание пунктов
-   Без оранжевой подложки. Черта: толстый вытянутый
-   прямоугольник с закруглёнными концами под текстом пункта.
-   ============================================================ */
-.as-header .as-menu a { position: relative; }
-.as-header .as-menu a:not(.as-active):hover {
-  background: transparent;
-  color: #b4530a;
-  box-shadow: none;
-}
-.as-header .as-menu a::after {
-  content: '';
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 1px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--as-orange);
-  opacity: 0;
-  transform: scaleX(.6);
-  transition: opacity .2s, transform .2s;
-}
-.as-header .as-menu a:hover::after {
-  opacity: 1;
-  transform: scaleX(1);
-}
-.as-header .as-menu a.as-active::after { display: none; }
-
